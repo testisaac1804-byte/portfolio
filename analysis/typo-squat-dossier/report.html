@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five typo domains, one payload slot &middot; field report, 2 Nov 2026</title>
+<meta name="description" content="A hand-probe of five brand-typo hosts: an Amazon download lure serving a hello-world PE, an Instagram clone that cannot submit, a jumpscare prank, a deleted Vercel alias and a seven-year-old redirect.">
+<style>
+  :root{
+    --ink:#14161a; --body:#3c434c; --muted:#6f7883; --line:#e3e6ea; --line-soft:#eef0f2;
+    --bg:#f8f7f5; --card:#fff; --accent:#8f1d2c; --accent-soft:#fbeef0;
+    --ok:#17794a; --ok-bg:#e9f6ee; --warn:#8a5a00; --warn-bg:#fdf3e0;
+    --bad:#b3261e; --bad-bg:#fdeceb; --dead:#5f666f; --dead-bg:#f0f2f4;
+    --r:10px; --shadow:0 1px 2px rgba(16,20,26,.04), 0 8px 24px rgba(16,20,26,.05);
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--body);
+    font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px 96px}
+  code{font-family:var(--mono);font-size:.9em;color:var(--ink);background:#f3f4f6;border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+  .hash{font-family:var(--mono);font-size:11.5px;color:var(--ink);background:#f3f4f6;border-radius:4px;padding:2px 6px;overflow-wrap:anywhere;word-break:break-all;display:inline-block;max-width:100%}
+  h1,h2,h3,h4{color:var(--ink);margin:0;line-height:1.22;letter-spacing:-.012em}
+  h1{font-size:clamp(27px,4.6vw,40px);font-weight:700;letter-spacing:-.024em}
+  h2{font-size:22px;font-weight:660}
+  h3{font-size:16.5px;font-weight:650}
+  p{margin:0}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(143,29,44,.28)}
+  a:hover{border-bottom-color:var(--accent)}
+
+  /* top bar */
+  .bar{position:sticky;top:0;z-index:20;background:rgba(248,247,245,.92);backdrop-filter:saturate(180%) blur(8px);
+    border-bottom:1px solid var(--line)}
+  .bar-in{max-width:1080px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:18px;overflow-x:auto;
+    font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .bar b{color:var(--ink);font-weight:640;letter-spacing:.02em}
+  .bar nav{display:flex;gap:16px;margin-left:auto}
+  .bar nav a{color:var(--muted);border:0}
+  .bar nav a:hover{color:var(--accent)}
+
+  /* masthead */
+  .mast{padding:52px 0 28px;border-bottom:1px solid var(--line);margin-bottom:34px}
+  .eyebrow{font-size:11.5px;font-weight:660;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+  .mast h1{margin:14px 0 14px;max-width:20ch}
+  .dek{font-size:17.5px;max-width:72ch;color:var(--body)}
+  .meta{display:flex;flex-wrap:wrap;gap:16px 34px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line-soft);
+    font-size:12.5px;color:var(--muted)}
+  .meta b{display:block;color:var(--ink);font-size:12.5px;font-weight:640;margin-bottom:3px;letter-spacing:.02em}
+  .meta div{min-width:140px;max-width:280px}
+
+  /* verdict */
+  .verdict{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:var(--r);padding:26px 26px 22px;box-shadow:var(--shadow);margin-bottom:30px}
+  .verdict .kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:680;margin-bottom:10px}
+  .verdict h2{font-size:19.5px;margin-bottom:12px}
+  .verdict p+p{margin-top:12px}
+  .verdict p{max-width:88ch}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:46px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 13px;box-shadow:var(--shadow)}
+  .stat .num{display:block;font:660 32px/1 -apple-system,sans-serif;color:var(--ink);letter-spacing:-.03em}
+  .stat .lab{display:block;font-size:13px;font-weight:640;color:var(--ink);margin-top:8px}
+  .stat .sub{display:block;font-size:11.8px;color:var(--muted);margin-top:3px;line-height:1.42}
+
+  /* sections */
+  section{margin-bottom:52px;scroll-margin-top:64px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+  .sec-head .no{font:600 12px/1 var(--mono);color:var(--muted);letter-spacing:.06em}
+  .lede{margin-bottom:16px;max-width:84ch}
+  p+p{margin-top:12px}
+
+  /* tables */
+  .tbl-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow-x:auto;box-shadow:var(--shadow)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  thead th{text-align:left;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:650;
+    padding:11px 12px;background:#fafbfc;border-bottom:1px solid var(--line);white-space:nowrap}
+  tbody td{padding:11px 12px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:#fcfcfd}
+  td.host code{background:transparent;padding:0;font-size:12.8px;font-weight:560}
+  td.mono,th.mono{font-family:var(--mono);font-size:12.3px}
+  .num-r{text-align:right;font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+  .pill{display:inline-block;font-size:10.5px;font-weight:680;letter-spacing:.08em;padding:3px 8px;border-radius:20px;white-space:nowrap}
+  .pill.bad{background:var(--bad-bg);color:var(--bad)}
+  .pill.warn{background:var(--warn-bg);color:var(--warn)}
+  .pill.ok{background:var(--ok-bg);color:var(--ok)}
+  .pill.dead{background:var(--dead-bg);color:var(--dead)}
+
+  /* domain cards */
+  .host-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
+    margin-bottom:22px;overflow:hidden}
+  .host-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line-soft);background:#fcfcfd}
+  .host-head h3{font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:-.01em;margin-right:auto;overflow-wrap:anywhere}
+  .host-body{padding:20px}
+  .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:2px 24px;margin:14px 0 0;
+    font-size:12.8px;border-top:1px solid var(--line-soft);padding-top:14px}
+  .kv div{display:flex;justify-content:space-between;gap:14px;padding:3px 0;border-bottom:1px dotted var(--line-soft)}
+  .kv dt{color:var(--muted)}
+  .kv dd{margin:0;color:var(--ink);font-family:var(--mono);font-size:12.2px;text-align:right;overflow-wrap:anywhere}
+
+  pre{background:#15181d;color:#e6e9ee;border-radius:8px;padding:14px 16px;overflow-x:auto;margin:14px 0 0;
+    font:12.4px/1.55 var(--mono);-webkit-font-smoothing:antialiased}
+  pre .c{color:#8b95a3}
+  pre .k{color:#f2a1ad}
+
+  figure{margin:18px 0 0}
+  figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+  figcaption{font-size:12px;color:var(--muted);margin-top:7px}
+
+  .note{background:#fbfaf6;border:1px solid #efe9d9;border-left:3px solid #c99b2e;border-radius:8px;padding:14px 16px;margin-top:16px;font-size:13.8px}
+  .note b{color:var(--ink)}
+  .callout{background:var(--accent-soft);border:1px solid #f2d6da;border-radius:8px;padding:14px 16px;margin-top:16px;font-size:13.8px}
+  ul.tight{margin:12px 0 0;padding-left:20px;font-size:14.2px}
+  ul.tight li+li{margin-top:6px}
+  details{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+  details summary{cursor:pointer;font-size:13.5px;font-weight:620;color:var(--ink)}
+  details p{font-size:13px;color:var(--muted)}
+
+  footer{border-top:1px solid var(--line);padding-top:20px;font-size:12.5px;color:var(--muted)}
+  footer a{color:var(--muted)}
+  @media(max-width:860px){
+    .stats{grid-template-columns:1fr 1fr}
+    .bar nav{display:none}
+    .wrap{padding:0 16px 72px}
+    .mast{padding:34px 0 22px}
+  }
+  @media(max-width:520px){.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <b>FIELD REPORT</b><span>2 November 2026</span>
+  <nav>
+    <a href="#five">The five</a>
+    <a href="#amazon">amaz0n</a>
+    <a href="#pe">The executable</a>
+    <a href="#takedown">How they die</a>
+    <a href="#method">Method</a>
+    <a href="#evidence">Evidence</a>
+  </nav>
+</div></div>
+
+<div class="wrap">
+
+  <header class="mast">
+    <div class="eyebrow">Domain forensics &middot; free-hosting abuse</div>
+    <h1>Five typo domains, one payload slot</h1>
+    <p class="dek">Five brand-lookalike hosts were handed to me one at a time in a single sitting, as if they were the same
+      thing. They are not. Probed and dissected by hand, they turn out to be four unrelated experiments on a free
+      subdomain service and one seven-year-old redirect &mdash; and exactly one of them has the working skeleton of a
+      malware lure. The executable behind that skeleton is a C++ hello-world.</p>
+    <div class="meta">
+      <div><b>Probed</b>2 Nov 2026, 20:35&ndash;20:52 HKT</div>
+      <div><b>Hosts</b>5 primary &middot; 13 siblings &middot; 2 controls</div>
+      <div><b>Method</b>curl with a desktop UA, raw DNS, WHOIS, hand-written PE parser, ffprobe</div>
+      <div><b>Nothing executed</b>The Windows binary was never run; it was parsed as bytes only.</div>
+    </div>
+  </header>
+
+  <div class="verdict">
+    <div class="kicker">The finding</div>
+    <h2>One attack skeleton, zero credential collectors</h2>
+    <p><code>amaz0n.vercel.app</code> is the only host out of five with a real attack shape: a saved copy of a live
+      Amazon search page with a <code>DOWNLOAD&hellip;</code> block and a pointed orange button grafted into the bottom,
+      wired to a 1.9&nbsp;MB Windows executable. Everything about the page is a lure template &mdash; except the payload,
+      which is a MinGW-compiled <code>hello.cpp</code> with 146 imported functions, none of them network-capable.</p>
+    <p>The other four are a hand-coded Instagram login page that cannot submit (no script, empty form action), an
+      Indonesian jumpscare prank wearing a Mobile&nbsp;Legends title, a Vercel alias with nothing behind it any more,
+      and a 2019 vanity domain that 301s to a video board. Between them: <b>0 fetch calls, 0 XHR calls, 0 external
+      hosts outside the impersonated brand</b>. That is measured from the served bytes, not assumed from the name.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span class="num">5</span><span class="lab">hosts probed</span><span class="sub">plus 13 siblings and 2 control names</span></div>
+    <div class="stat"><span class="num">1</span><span class="lab">real lure skeleton</span><span class="sub">amaz0n &mdash; page + executable on the same origin</span></div>
+    <div class="stat"><span class="num">146</span><span class="lab">imports in the payload</span><span class="sub">KERNEL32 59 + msvcrt 87 &middot; 0 network calls</span></div>
+    <div class="stat"><span class="num">3</span><span class="lab">distinct ways to be dead</span><span class="sub">404, 451 and 402 all observed live</span></div>
+  </div>
+
+  <section id="five">
+    <div class="sec-head"><span class="no">01</span><h2>The five, in one table</h2></div>
+    <p class="lede">Status codes are the ones the servers returned at probe time. The verdict column is what the bytes
+      actually do, which is frequently not what the hostname suggests.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Host</th><th>HTTP</th><th>What is actually there</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td class="host"><code>amaz0n.vercel.app</code></td><td class="mono">200</td>
+          <td>Saved <code>amazon.com.br</code> search page, pt-BR, plus an injected download block serving <code>/hello.exe</code></td>
+          <td><span class="pill bad">Lure skeleton</span></td></tr>
+        <tr><td class="host"><code>instagarm.vercel.app</code></td><td class="mono">200</td>
+          <td>Hand-written Instagram login replica. Zero scripts, <code>&lt;form action=""&gt;</code>, inputs outside the form</td>
+          <td><span class="pill warn">Inert clone</span></td></tr>
+        <tr><td class="host"><code>youtub3.vercel.app</code></td><td class="mono">200</td>
+          <td>&ldquo;FREE SKIN MLBB&rdquo; title over a prntscr-template jumpscare that full-screens a 15.6&nbsp;s clip</td>
+          <td><span class="pill warn">Prank</span></td></tr>
+        <tr><td class="host"><code>faceboook.vercel.app</code></td><td class="mono">404</td>
+          <td><code>DEPLOYMENT_NOT_FOUND</code> &mdash; identical byte-for-byte to a name nobody ever claimed</td>
+          <td><span class="pill dead">Dead alias</span></td></tr>
+        <tr><td class="host"><code>disc0rd.xyz</code></td><td class="mono">301</td>
+          <td>Path-preserving redirect to <code>webm.cafe</code>; registered 2019 at Porkbun, Cloudflare DNS</td>
+          <td><span class="pill ok">Redirect</span></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="amazon">
+    <div class="sec-head"><span class="no">02</span><h2>amaz0n &mdash; the only one that is shaped like an attack</h2></div>
+    <p class="lede">The page is not a redrawn mock-up. It is a full save of a real Amazon Brazil search-results page
+      &mdash; Portuguese strings, the real nav bar, the real product grid &mdash; with a block appended near the end of
+      the document.</p>
+
+    <div class="host-card">
+      <div class="host-head"><h3>amaz0n.vercel.app</h3><span class="pill bad">Lure skeleton</span><span class="pill warn">Payload: benign</span></div>
+      <div class="host-body">
+        <p>The injected markup is twelve lines of style plus a heading and one link. There is no script in it: the
+          button is a plain anchor, so the lure works with JavaScript switched off.</p>
+<pre><span class="c">/* appended to the saved page */</span>
+<span class="k">#divdownload</span>{position:absolute;bottom:0;left:0;width:100%;
+  background:black;padding:20px;text-align:center;color:white}
+<span class="k">#downloadaqui</span>{background:orange;color:black;border-radius:10px;
+  padding:15px 30px;font-size:20px;display:inline-block}
+
+&lt;div id="divdownload"&gt;
+  &lt;h2&gt;DOWNLOAD...&lt;/h2&gt;
+  &lt;a href="hello.exe"&gt;&lt;div id="downloadaqui"&gt;&lt;h1&gt;Download&lt;/h1&gt;&lt;/div&gt;&lt;/a&gt;
+&lt;/div&gt;</pre>
+        <dl class="kv">
+          <div><dt>document size</dt><dd>23,713 B</dd></div>
+          <div><dt>script tags</dt><dd>17 (all inline nav-performance)</dd></div>
+          <div><dt>external script src</dt><dd>0</dd></div>
+          <div><dt>forms</dt><dd>1 &mdash; Amazon's own search bar</dd></div>
+          <div><dt>password fields</dt><dd>0</dd></div>
+          <div><dt>external hosts</dt><dd>2, both Amazon</dd></div>
+          <div><dt>fetch / XHR</dt><dd>0 / 0</dd></div>
+          <div><dt>payload</dt><dd>/hello.exe &middot; 1,921,293 B</dd></div>
+        </dl>
+        <figure>
+          <img src="assets/amaz0n-lure.png" alt="Screenshot of amaz0n.vercel.app: a genuine Amazon Brazil header and product grid, with a black band at the bottom reading DOWNLOAD... and a large orange Download button.">
+          <figcaption>The top two thirds are a real Amazon page. The black band and the orange button are the only
+            invented parts &mdash; and they are the only parts that do anything.</figcaption>
+        </figure>
+        <div class="note"><b>Why this one matters even though the payload is harmless.</b> The dangerous artifact is not
+          <code>hello.exe</code>; it is the arrangement &mdash; a convincing brand page plus a relative link to an
+          executable on the same origin. Swapping the file behind that link requires no change to the page, the URL, or
+          the hostname.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pe">
+    <div class="sec-head"><span class="no">03</span><h2>The executable: 1.9&nbsp;MB of nothing in particular</h2></div>
+    <p class="lede">Downloaded and parsed as bytes. Never run, never mounted, mode 0444 in a quarantine folder. The
+      interesting part is how easily it can be cleared &mdash; and where the naive test goes wrong.</p>
+
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Property</th><th>Measured value</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>Format</td><td class="mono">PE32+ &middot; 0x8664 &middot; CONSOLE</td><td>x86-64 Windows command-line build. Useless on macOS or in a browser, which is the only reason it could be handled this freely.</td></tr>
+        <tr><td>Size</td><td class="num-r">1,921,293 B</td><td>Large for a hello-world &mdash; but size is not evidence of intent.</td></tr>
+        <tr><td>SHA-256</td><td><span class="hash">d9bb44972a8219845f665930cd7586e78db4f109fc770e11b2a8aa4cfa5a3c08</span></td><td>The only identifier worth passing to anyone else.</td></tr>
+        <tr><td>Build stamp</td><td class="mono">2021-09-16 03:34:46 UTC</td><td>Five years old. The lure page is minutes old. The file predates the site entirely.</td></tr>
+        <tr><td>Sections</td><td class="num-r">17</td><td>8 named (<code>.text .data .rdata .pdata .xdata .bss .idata .CRT .tls</code>) + 8 stored as <code>/4 /19 /31 /45 /57 /70 /81 /92</code> &mdash; the DWARF <code>.debug_*</code> sections whose names overflow the 8-byte COFF field.</td></tr>
+        <tr><td>Imports</td><td class="num-r">146</td><td>KERNEL32 59 + msvcrt 87. <b>No ws2_32, wininet, winhttp, urlmon, crypt32, advapi32.</b> A program that cannot open a socket or write a registry key is not a dropper, whatever it is called.</td></tr>
+        <tr><td>Symbols</td><td class="num-r">21,717</td><td>Complete COFF symbol table retained, including a <code>.file</code> record for <code>hello.cpp</code> and a <code>main</code> symbol. Stripped malware this is not.</td></tr>
+        <tr><td>URLs in strings</td><td class="num-r">1</td><td><code>http://gcc.gnu.org/bugs.html</code> &mdash; the GCC bug-report footer every MinGW binary carries. No C2, no webhook, no wallet.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 style="margin-top:26px">The trap: 924,941 bytes that look hidden</h3>
+    <p>Section data ends at offset 996,352. The file is 1,921,293 bytes. Nearly half the binary sits <em>after</em> the
+      last section &mdash; the exact place an appended payload lives, and the first thing any triage tool flags.</p>
+    <p>It is the COFF symbol table. The region begins with <code>.file</code> records, is 21,717 entries of 18 bytes
+      each, and is followed by a 534,035-byte string table full of mangled <code>libstdc++</code> names. Entropy 4.93,
+      not the 7.9+ of packed or encrypted data; zero HTTP strings inside it; source filenames from the MinGW runtime
+      (<code>crtexe.c</code>, <code>pseudo-reloc.c</code>). It is debug furniture, and the reason the file is 1.9&nbsp;MB
+      instead of 60&nbsp;KB.</p>
+    <div class="callout"><b>The test that actually settles it</b> is not size, entropy or the overlay. It is the import
+      table. Executables that phone home need a networking API, and Windows does not hand one out implicitly. 146 imports
+      across two DLLs, both of which ship with the C runtime, means the program cannot reach the network even if it
+      wanted to.</div>
+    <div class="note"><b>What would have changed the verdict:</b> any of <code>URLDownloadToFile</code>,
+      <code>WinHttpOpen</code>, <code>InternetOpen</code>, a <code>ws2_32</code> import, a high-entropy overlay, or a
+      missing import table with a <code>LoadLibrary</code>/<code>GetProcAddress</code> pair resolving names at runtime.
+      None of those are present &mdash; but the check took minutes precisely because the boring answer had to be proven
+      rather than assumed.</div>
+  </section>
+
+  <section id="instagram">
+    <div class="sec-head"><span class="no">04</span><h2>instagarm &mdash; a login page that cannot log in</h2></div>
+    <p class="lede">Every credential-phishing signal is present except the ones that do the harvesting: a password field,
+      a Log in button, a brand mark &mdash; and then no way to send anything anywhere.</p>
+    <div class="host-card">
+      <div class="host-head"><h3>instagarm.vercel.app</h3><span class="pill warn">Inert clone</span></div>
+      <div class="host-body">
+        <dl class="kv">
+          <div><dt>document size</dt><dd>8,610 B</dd></div>
+          <div><dt>script tags</dt><dd>0</dd></div>
+          <div><dt>form</dt><dd>&lt;form action=""&gt;</dd></div>
+          <div><dt>password fields</dt><dd>1</dd></div>
+          <div><dt>fetch / XHR / eval</dt><dd>0 / 0 / 0</dd></div>
+          <div><dt>external hosts</dt><dd>11, all brand-owned</dd></div>
+        </dl>
+        <p style="margin-top:14px">The inputs are siblings of the form, not children of it, so even the default GET
+          submission cannot pick them up. The action is empty, which means a submit would reload the same page. The
+          brand copy gives the author away: the title reads <code>Instagarm</code>, the footer offers
+          &ldquo;Get tha app&rdquo;, and the Threads link points at <code>threads.net</code> while the visible text says
+          &ldquo;Therads&rdquo;. A phishing kit that ships typos in its own copy does not get traffic; a practice page
+          does not need to.</p>
+        <figure>
+          <img src="assets/instagarm-clone.png" alt="Screenshot of instagarm.vercel.app: a faithful Instagram login screen with phone/email and password fields and a Log in button.">
+          <figcaption>Faithful at a glance, inert underneath. No JavaScript exists on the page at all.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="prank">
+    <div class="sec-head"><span class="no">05</span><h2>youtub3 &mdash; a jumpscare wearing a game-brand hat</h2></div>
+    <p class="lede">The title promises free Mobile Legends skins. The page is a copy of the prntscr screenshot-prank
+      template, and the reward for clicking either button is a full-screen scream.</p>
+    <div class="host-card">
+      <div class="host-head"><h3>youtub3.vercel.app</h3><span class="pill warn">Prank</span></div>
+      <div class="host-body">
+        <p>Two buttons &mdash; <i>Accept</i> and <i>Decline</i> on a fake cookie banner &mdash; run the same code: hide
+          the overlay, request full screen, play <code>/video.mp4</code> and hold the tab hostage with
+          <code>onbeforeunload</code>. The page's own comments warn about photosensitive epilepsy, which is the closest
+          thing to a safety notice on the whole site.</p>
+        <dl class="kv">
+          <div><dt>document size</dt><dd>7,039 B</dd></div>
+          <div><dt>script tags</dt><dd>1 (inline)</dd></div>
+          <div><dt>external hosts</dt><dd>pnrtscr.com, app.prntscr.com, Google Fonts</dd></div>
+          <div><dt>forms</dt><dd>0</dd></div>
+          <div><dt>clip</dt><dd>973,641 B &middot; 15.63 s</dd></div>
+          <div><dt>video</dt><dd>900&times;688 h264 + AAC</dd></div>
+          <div><dt>clip SHA-256</dt><dd><span class="hash">100d33fba97a81e54dd4664511505b33f2e386234ef226b00b216d4e173bc5ad</span></dd></div>
+          <div><dt>attribution in-page</dt><dd>@xyan_here &middot; &ldquo;Buatan samya&rdquo;</dd></div>
+        </dl>
+        <details>
+          <summary>Show one frame of the clip (distorted screaming face &mdash; skip this if jump scares bother you)</summary>
+          <p>A frame captured at 00:01 with ffmpeg, downscaled. The clip is a single sustained screamer: a face, a
+            scream, then a black card.</p>
+          <img src="assets/youtub3-frame.jpg" alt="A frame from the clip: a pale distorted face with a wide open mouth, the classic screamer image, with white text overlaid.">
+        </details>
+        <div class="note">No malware, no harvesting, no redirect to a store. The damage here is a closed tab and a
+          fright &mdash; which is not nothing for anyone with a heart condition, and is a real seizure risk at full
+          screen in a dark room.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dead">
+    <div class="sec-head"><span class="no">06</span><h2>faceboook &mdash; dead, and unprovable</h2></div>
+    <p class="lede">404 with the body <code>The deployment could not be found on Vercel.</code> Two control names that
+      were never registered were probed for comparison and returned the same status, the same 107-byte body and an
+      address from the same wildcard range.</p>
+    <div class="host-card">
+      <div class="host-head"><h3>faceboook.vercel.app</h3><span class="pill dead">Dead alias</span></div>
+      <div class="host-body">
+        <p>That equivalence is the whole result. A deleted project, a project removed after an abuse report, and a name
+          nobody ever took are indistinguishable over HTTP. The Internet Archive was offline for the whole session, so
+          there is no historical capture to break the tie either. What can be said with confidence: nothing is served
+          from that hostname today, and <code>www.faceboook.vercel.app</code> never had a certificate to begin with.</p>
+        <dl class="kv">
+          <div><dt>status</dt><dd>404 &middot; 107 B text/plain</dd></div>
+          <div><dt>control A</dt><dd>404 &middot; 107 B</dd></div>
+          <div><dt>control B</dt><dd>404 &middot; 107 B</dd></div>
+          <div><dt>www subdomain</dt><dd>no certificate</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="discord">
+    <div class="sec-head"><span class="no">07</span><h2>disc0rd.xyz &mdash; not a Discord phish at all</h2></div>
+    <p class="lede">The only host in the set that is not on a free subdomain service, and the only one with no interest
+      in impersonating anything: a domain-level redirect that preserves the path.</p>
+    <div class="host-card">
+      <div class="host-head"><h3>disc0rd.xyz</h3><span class="pill ok">Redirect</span></div>
+      <div class="host-body">
+        <p>Every URL under it answers <code>301 &rarr; https://webm.cafe/</code>, and a request to
+          <code>/login</code> becomes <code>webm.cafe/login</code> &mdash; a 404, because the destination has no accounts.
+          The domain was registered in October 2019 and renewed into 2027, which is a strange life story for a phishing
+          kit and an ordinary one for somebody's bookmarks.</p>
+        <dl class="kv">
+          <div><dt>redirect</dt><dd>301 &rarr; webm.cafe (path kept)</dd></div>
+          <div><dt>registered</dt><dd>2019-10-04</dd></div>
+          <div><dt>expires</dt><dd>2027-10-04</dd></div>
+          <div><dt>registrar</dt><dd>Porkbun</dd></div>
+          <div><dt>nameservers</dt><dd>james / paloma.ns.cloudflare.com</dd></div>
+          <div><dt>Discord branding present</dt><dd>none</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="takedown">
+    <div class="sec-head"><span class="no">08</span><h2>How a site on a free subdomain dies</h2></div>
+    <p class="lede">A <code>*.vercel.app</code> hostname is not a domain. It is an alias pointing at one deployment, and
+      the platform can re-point or delete it without anyone's consent. Three separate end states were observed live
+      while probing neighbours of the five.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Code</th><th>Body</th><th>Example seen</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">404</td><td class="mono">DEPLOYMENT_NOT_FOUND</td><td class="host"><code>faceboook</code></td>
+          <td>Nothing is behind the alias. Deleted by the owner, deleted after a report, or never claimed &mdash; all three look identical.</td></tr>
+        <tr><td class="mono">451</td><td class="mono">blocked for legal reasons</td><td class="host"><code>faceb00k</code>, <code>gooogle</code>, <code>netfl1x</code></td>
+          <td>The deployment still exists. The platform replaced it with a legal block page after a rights-holder complaint &mdash; the strongest available evidence that a host genuinely was impersonating a brand.</td></tr>
+        <tr><td class="mono">402</td><td class="mono">Payment required &middot; DEPLOYMENT_DISABLED</td><td class="host"><code>g00gle</code></td>
+          <td>Account-level: unpaid billing or a suspended account, not a content decision.</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:16px">The asymmetry explains the whole set. Impersonation with a login form or an executable
+      attracts a brand-protection team and dies in hours to days; a static clone nobody can submit to attracts nobody and
+      lives for months. And a name on a free subdomain can be re-pointed at new content at any time &mdash; so
+      &ldquo;harmless today&rdquo; is a statement about a file, never about a hostname.</p>
+  </section>
+
+  <section id="method">
+    <div class="sec-head"><span class="no">09</span><h2>Method, and what this report cannot tell you</h2></div>
+    <p class="lede">Every claim above comes from bytes served in this session. The limits are as important as the
+      findings.</p>
+    <ul class="tight">
+      <li><b>No account access.</b> There is no view into the hosting accounts behind any of these names, so
+        <i>who</i> is not answerable. The attribution offered is only what the pages say about themselves: a handle,
+        an Indonesian sign-off, a PHP tag left in a static file.</li>
+      <li><b>No reputation service.</b> The executable was not submitted to a scanning service; the verdict is static
+        analysis of 1.9&nbsp;MB of PE structure, which is stronger evidence than a score for a file this simple but is
+        not a multi-engine consensus.</li>
+      <li><b>The archive was down.</b> No historical capture of <code>faceboook.vercel.app</code> could be retrieved,
+        so its past content is unknown and unknowable from here.</li>
+      <li><b>Neighbours are not siblings.</b> Eleven other typo names were probed; ten are other people's unrelated
+        projects (a Vue demo, a film site, two Next.js starters) and one is a hosting suspension page. Brand-typo
+        hostnames cluster by human typing error, not by campaign. Nothing in this set supports an organised-group
+        theory, and inventing one would be the easiest mistake to make here.</li>
+      <li><b>Nothing was executed.</b> The Windows binary was held at mode 0444 outside any build path and parsed as
+        data. It was never run, unpacked or emulated.</li>
+    </ul>
+    <div class="callout" style="margin-top:20px"><b>If one of these links arrives in a message:</b> the hostname is the
+      least interesting part. What matters is whether the sender asked you to log in, install, or pay &mdash; and
+      whether the same sender has done it before. A dead link and a live lure are the same social engineering step.</div>
+  </section>
+
+  <section id="evidence">
+    <div class="sec-head"><span class="no">10</span><h2>Raw evidence</h2></div>
+    <p class="lede">One JSON file holds every probe behind this page: status codes, headers, redirect chains, DNS
+      answers, page fingerprints (script and form counts, external hosts), the full PE fact sheet, the clip's ffprobe
+      output and WHOIS fields for the domain. It is generated by a script that re-runs the whole probe, so the report can
+      be re-verified rather than trusted.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Artifact</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td><a href="evidence.json">evidence.json</a></td><td class="mono">17,471 B &middot; 5 hosts, 13 siblings, 2 controls</td></tr>
+        <tr><td>SHA-256</td><td><span class="hash">09697f3b9413b4561b308b4b606b03cc5ea777634dff0fd11282a2824ecb7a03</span></td></tr>
+        <tr><td>Executable under discussion</td><td class="mono">not published &mdash; by design</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note" style="margin-top:16px"><b>Why the sample is not downloadable.</b> A page that mirrors a lure is
+      itself a page with a working download link on a live domain. The hashes, the import table and the section map are
+      the useful artifacts; the 1.9&nbsp;MB of compiled hello-world is not, and hosting it here would only add this site
+      to somebody's blocklist.</div>
+  </section>
+
+  <footer>
+    <p>Field report, 2 November 2026 &middot; five hosts, probed by hand from a Mac in Hong Kong &middot; every figure on
+      this page is reproducible from <a href="evidence.json">evidence.json</a>.</p>
+    <p style="margin-top:6px"><a href="../../">&larr; Back to the portfolio</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
