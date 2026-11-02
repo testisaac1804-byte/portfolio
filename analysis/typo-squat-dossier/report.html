@@ -107,6 +107,7 @@
   pre .k{color:#f2a1ad}
 
   figure{margin:18px 0 0}
+  img{max-width:100%;height:auto}
   figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
   figcaption{font-size:12px;color:var(--muted);margin-top:7px}
 
@@ -262,8 +263,8 @@
         <tr><td>Format</td><td class="mono">PE32+ &middot; 0x8664 &middot; CONSOLE</td><td>x86-64 Windows command-line build. Useless on macOS or in a browser, which is the only reason it could be handled this freely.</td></tr>
         <tr><td>Size</td><td class="num-r">1,921,293 B</td><td>Large for a hello-world &mdash; but size is not evidence of intent.</td></tr>
         <tr><td>SHA-256</td><td><span class="hash">d9bb44972a8219845f665930cd7586e78db4f109fc770e11b2a8aa4cfa5a3c08</span></td><td>The only identifier worth passing to anyone else.</td></tr>
-        <tr><td>Build stamp</td><td class="mono">2021-09-16 03:34:46 UTC</td><td>Five years old. The lure page is minutes old. The file predates the site entirely.</td></tr>
-        <tr><td>Sections</td><td class="num-r">17</td><td>8 named (<code>.text .data .rdata .pdata .xdata .bss .idata .CRT .tls</code>) + 8 stored as <code>/4 /19 /31 /45 /57 /70 /81 /92</code> &mdash; the DWARF <code>.debug_*</code> sections whose names overflow the 8-byte COFF field.</td></tr>
+        <tr><td>Build stamp</td><td class="mono">2021-09-16 03:34:46 UTC</td><td>Five years old. The lure page was last modified two hours before the probe. The file long predates the site.</td></tr>
+        <tr><td>Sections</td><td class="num-r">17</td><td>9 named (<code>.text .data .rdata .pdata .xdata .bss .idata .CRT .tls</code>) + 8 stored as <code>/4 /19 /31 /45 /57 /70 /81 /92</code> &mdash; the COFF long-name form. Resolved through the string table they are <code>.debug_aranges .debug_info .debug_abbrev .debug_line .debug_frame .debug_str .debug_loc .debug_ranges</code>: a full DWARF build, which is where most of the megabyte went.</td></tr>
         <tr><td>Imports</td><td class="num-r">146</td><td>KERNEL32 59 + msvcrt 87. <b>No ws2_32, wininet, winhttp, urlmon, crypt32, advapi32.</b> A program that cannot open a socket or write a registry key is not a dropper, whatever it is called.</td></tr>
         <tr><td>Symbols</td><td class="num-r">21,717</td><td>Complete COFF symbol table retained, including a <code>.file</code> record for <code>hello.cpp</code> and a <code>main</code> symbol. Stripped malware this is not.</td></tr>
         <tr><td>URLs in strings</td><td class="num-r">1</td><td><code>http://gcc.gnu.org/bugs.html</code> &mdash; the GCC bug-report footer every MinGW binary carries. No C2, no webhook, no wallet.</td></tr>
