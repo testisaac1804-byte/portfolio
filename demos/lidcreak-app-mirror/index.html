@@ -1,0 +1,1656 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lid Creak 2.2.0 — every file</title>
+<style>
+  :root{--bg:#0a0c11;--panel:#11141b;--panel2:#161a23;--line:#242a37;--tx:#e8eaf0;--mut:#98a1b3;--dim:#6d7686;
+    --ac:#7c8cff;--ac2:#6366f1;--ok:#34d399;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--sans);line-height:1.6;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--ac)}
+  code{font-family:var(--mono);font-size:12.6px;color:#c9d2e6}
+  .wrap{max-width:1100px;margin:0 auto;padding:24px 20px 70px}
+  .top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;
+    font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+    border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:20px}
+  .chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 10px;color:var(--mut)}
+  h1{font-size:clamp(21px,3.4vw,30px);letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
+  .sub{color:var(--mut);font-size:14px;margin:0 0 18px}
+  .row{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:start}
+  .tabs{display:flex;flex-direction:column;gap:6px;position:sticky;top:16px}
+  .tab{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:9px;
+    padding:9px 11px;color:var(--mut);cursor:pointer;font-family:inherit;display:flex;flex-direction:column;gap:2px}
+  .tab:hover{border-color:#33405e;background:var(--panel2)}
+  .tab.active{border-color:#3b4a7a;background:#151b2b;color:var(--tx)}
+  .tab .fn{font:600 12.4px/1.4 var(--mono);color:inherit}
+  .tab .fm{font:500 10.4px/1.3 var(--mono);color:var(--dim);letter-spacing:.03em}
+  .pane{display:none;min-width:0}
+  .pane.active{display:block}
+  .phead{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:6px}
+  .phead h3{margin:0;font-size:15px;font-family:var(--mono)}
+  .note{margin:2px 0 0;font-size:12.6px;color:var(--mut)}
+  .pact{display:flex;gap:6px}
+  .mini{font:600 11px/1 var(--mono);letter-spacing:.06em;background:#1b2030;border:1px solid #2c3448;
+    color:#c9d2e6;border-radius:7px;padding:7px 10px;cursor:pointer;text-decoration:none}
+  .mini:hover{border-color:#4a5878;color:#fff}
+  .sha{font:500 11px/1.5 var(--mono);color:var(--dim);word-break:break-all;margin:6px 0 10px}
+  pre{margin:0;background:#0d1017;border:1px solid var(--line);border-radius:10px;padding:13px 14px;
+    overflow:auto;max-height:70vh;min-width:0;max-width:100%}
+  pre code{font:500 12px/1.68 var(--mono);color:#c9d2e6;white-space:pre}
+  footer{margin-top:28px;border-top:1px solid var(--line);padding-top:14px;font-size:12.6px;color:var(--mut)}
+  @media (max-width:720px){
+    .row{grid-template-columns:1fr}
+    .tabs{flex-direction:row;overflow-x:auto;position:static;padding-bottom:4px}
+    .tab{min-width:160px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span>isaac1804.com · lid creak 2.2.0</span>
+    <span style="display:flex;gap:8px;flex-wrap:wrap">
+      <span class="chip">8 files · 1,159 lines Swift</span>
+      <span class="chip">MIT</span>
+    </span>
+  </div>
+  <h1>Every file in the build</h1>
+  <p class="sub">These are the exact bytes from <code>lidcreak-app-2.2.0.zip</code>, checksums included —
+    read them here or download any one of them. <a href="./../lidcreak-app-analysis.html">Back to the build log</a>.</p>
+
+  <div class="row">
+    <nav class="tabs"><button class="tab active" data-i="0" onclick="pick(0)"><span class="fn">README.md</span><span class="fm">6.9 KB · 158 lines</span></button><button class="tab" data-i="1" onclick="pick(1)"><span class="fn">INSTALL.txt</span><span class="fm">1.1 KB · 29 lines</span></button><button class="tab" data-i="2" onclick="pick(2)"><span class="fn">LidCreak.swift</span><span class="fm">47.0 KB · 1170 lines</span></button><button class="tab" data-i="3" onclick="pick(3)"><span class="fn">build.sh</span><span class="fm">1.3 KB · 38 lines</span></button><button class="tab" data-i="4" onclick="pick(4)"><span class="fn">mkicon.swift</span><span class="fm">4.0 KB · 107 lines</span></button><button class="tab" data-i="5" onclick="pick(5)"><span class="fn">Info.plist</span><span class="fm">1.1 KB · 34 lines</span></button><button class="tab" data-i="6" onclick="pick(6)"><span class="fn">SHA256SUMS.txt</span><span class="fm">660 B · 8 lines</span></button><button class="tab" data-i="7" onclick="pick(7)"><span class="fn">LICENSE</span><span class="fm">1.0 KB · 21 lines</span></button></nav>
+    <div><section class="pane active" id="p0"><div class="phead"><div><h3>README.md</h3><p class="note">what it is, install, the three gates, tests</p></div><div class="pact"><a class="mini" href="./README.md" download>⬇ download</a><button class="mini" onclick="copyPane(0,this)">copy</button></div></div><div class="sha">sha256 a629c0691f8bcbd5469af3c32beed916cca816fbbf38eb9eea1e52dc8979381a</div><pre><code># Lid Creak 2.2.0
+
+A small macOS app that makes your MacBook&#x27;s lid creak as you open and close it. It reads the
+lid-angle sensor 20 times a second and plays a recorded creak when the lid actually moves —
+loud and quick when you flop it shut, a single quiet creak when you drag it slowly.
+
+It exists because FreeSlapMac 1.1.0 ships a **&quot;Lid Creaking Sound&quot;** switch — the label, the
+description, the `_creakingEnabled` preference in its binary, and the unused
+`creaking.mp3` in its own bundle — and no code that ever reads the lid sensor. The switch is
+dead. This app is the missing half.
+
+```
+Lid Creak.app  →  reads the lid-angle sensor  →  plays FreeSlapMac&#x27;s own creak sample
+```
+
+No admin password, no kernel extension, no private API, no network. The sensor is an
+unprivileged HID feature report; the sound is read from your own FreeSlapMac installation.
+
+---
+
+## Requirements
+
+| | |
+|---|---|
+| macOS | 13 or newer |
+| CPU | Apple silicon (the shipped binary is arm64) |
+| Sound | FreeSlapMac in `/Applications` — the creak sample belongs to its author, so it is **not** redistributed here. The app looks for `FreeSlapMac.app`, `FreeSlapMac Silent.app`, `SlapMac.app` or `slapmac.app`. |
+
+Without FreeSlapMac the app still runs and still reads the sensor, but there is no sound to
+play; the menu says **Test creak (no sound file)** so you are not left guessing.
+
+## Install
+
+1. Unzip → you get `Lid Creak.app`.
+2. Drag it to `/Applications`.
+3. First launch: **right-click → Open** (it is ad-hoc signed, not notarised, so a plain
+   double-click from the internet is refused by Gatekeeper). Or, in Terminal:
+
+   ```sh
+   xattr -dr com.apple.quarantine &quot;/Applications/Lid Creak.app&quot;
+   open &quot;/Applications/Lid Creak.app&quot;
+   ```
+
+4. The window opens with the live lid angle, a speed readout and an on/off switch.
+
+## What it does
+
+| control | effect |
+|---|---|
+| **Creak sound** switch | the on/off switch for the whole feature |
+| **Test creak** | plays one at full level — the fastest way to check audio |
+| live readout | `Lid: 102° · moving 34 °/s · 12 creaks`, 20×/s |
+| **Sensitivity** | **Low 35 · Normal 22 · High 14 °/s** |
+| **Start at login** | writes/removes `~/Library/LaunchAgents/com.isaac.lidcreak.plist` |
+| **Reveal sound file** | shows the prepared clip in Finder |
+| **Open log** | `~/Library/Logs/LidCreak.log` |
+| menu bar item | same switch, reachable when the window is closed |
+
+Settings live in `defaults` under `com.isaac.lidcreak` (`enabled`, `threshold`), so they
+survive a restart and can be scripted:
+
+```sh
+defaults write com.isaac.lidcreak enabled -bool false     # off
+defaults write com.isaac.lidcreak threshold -float 35     # Low
+```
+
+## How it decides to creak
+
+The sensor is HID usage page `0x20` / usage `0x8A`, feature report 1, a `uint16` little-endian
+angle in degrees — sampled at 20 Hz. A creak has to pass three gates:
+
+| gate | rule | what it kills |
+|---|---|---|
+| travel | ≥ **3°** across a 0.35 s window | 1–2° jitter, knocks, taps |
+| speed | measured across a **0.15 s** span, not one sample | a 1° blip reads **6.7 °/s**, not 20 |
+| sustain | 2 consecutive qualifying ticks (~100 ms) | single-sample spikes |
+
+Then a 1.4 s retrigger cooldown, so a long drag creaks once instead of machine-gunning.
+
+Playback volume rides the measured speed (0.55 → 1.0). The clip is trimmed to its first 1.8 s
+and peak-normalised to −1 dBFS once, into `~/Library/Application Support/LidCreak/creak.caf`.
+
+## Why 2.1.0&#x27;s sensitivity setting did nothing
+
+2.1.0 measured speed between two consecutive 50 ms samples. The sensor reports **whole
+degrees**, so one 1° step in one sample is `1 / 0.05 = 20 °/s` — which beat *every* threshold,
+including Low at 15 °/s. The least sensitive setting was already more sensitive than a single
+quantisation step. Reported by the user as: *&quot;the sensitivity didnt matter i did low and i angle
+changed 1 degree still creaked&quot;*. 2.2.0 changes what is measured (span-averaged speed plus a
+travel gate) and rescales the thresholds.
+
+## Tests
+
+The app is built around a pure `Detector` that can be fed a scripted angle timeline, so the
+decision logic is testable without moving the machine.
+
+```sh
+&quot;Lid Creak.app/Contents/MacOS/LidCreak&quot; --simulate       # 8 scripted lid timelines
+&quot;Lid Creak.app/Contents/MacOS/LidCreak&quot; --trigger-test   # 10 boundary assertions
+&quot;Lid Creak.app/Contents/MacOS/LidCreak&quot; --selftest       # sensor + audio + system volume
+&quot;Lid Creak.app/Contents/MacOS/LidCreak&quot; --once 4         # print a few real angle samples
+&quot;Lid Creak.app/Contents/MacOS/LidCreak&quot; --record 10      # log a real sensor trace
+```
+
+`--simulate` output on the machine this was built on:
+
+```
+1° blip then held still                     fires=0  peak=6.7 °/s  PASS
+1° every 300 ms (slow creep)                fires=0  peak=3.3 °/s  PASS
+12 °/s opening, High (needs 14)             fires=0  peak=12.0 °/s PASS
+3° tap in 150 ms, High (a tap, not a slide) fires=0  peak=20.0 °/s PASS
+16 °/s sustained 2 s, High (gentle slide)   fires=2  peak=16.0 °/s PASS
+22 °/s opening, Normal                      fires=1  peak=22.0 °/s PASS
+80 °/s slam, Low                            fires=1  peak=80.0 °/s PASS
+20 °/s opening, Low (needs 35)              fires=0  peak=20.0 °/s PASS
+```
+
+`--selftest` exits 2 and prints a warning when the system output is muted or at volume 0 —
+the failure that made an earlier build look like it did nothing at all.
+
+## Build from source
+
+```sh
+bash src/build.sh          # needs the Xcode command line tools (swiftc)
+```
+
+`src/build.sh` generates the icon, compiles `LidCreak.swift` (one file, ~1,160 lines, no Xcode
+project), assembles the bundle, ad-hoc signs it, and runs the detector tests. On this machine
+the shell runs under Rosetta, so the script prefixes `swiftc` with `arch -arm64`.
+
+## Honest limits
+
+- **The sound is FreeSlapMac&#x27;s.** Without it installed, there is nothing to play.
+- **arm64 only.** No universal binary was built; an Intel Mac needs a rebuild.
+- **Not notarised.** Ad-hoc signature; first launch needs right-click → Open, or
+  `xattr -dr com.apple.quarantine`.
+- **The 1.4 s cooldown is a taste decision**, not a measurement: a slow drag creaks once.
+- **Screen-recording permission is not used and not needed** — the app only reads a sensor.
+- Verified on one machine (MacBook, macOS 26.6), by driving the sensor and the detector, not
+  by listening to every creak.
+
+## Files
+
+```
+Lid Creak.app/          prebuilt, ad-hoc signed, arm64
+src/LidCreak.swift      the whole app (sensor + detector + audio + UI)
+src/mkicon.swift        draws the icon with CoreGraphics
+src/Info.plist          bundle id com.isaac.lidcreak, LSUIElement = false
+src/build.sh            build + sign + tests
+README.md               this file
+INSTALL.txt             the two-step version
+LICENSE                 MIT
+SHA256SUMS.txt          checksums of the files above
+```
+
+## Licence
+
+MIT for the code — see `LICENSE`. The creak sample is FreeSlapMac&#x27;s and is not included.
+</code></pre></section><section class="pane" id="p1"><div class="phead"><div><h3>INSTALL.txt</h3><p class="note">the 30-second version</p></div><div class="pact"><a class="mini" href="./INSTALL.txt" download>⬇ download</a><button class="mini" onclick="copyPane(1,this)">copy</button></div></div><div class="sha">sha256 54cc6924492cba71776d383d6dbaf27ecd0b5f9c5b3e2e887be21cb63e29999b</div><pre><code>LID CREAK 2.2.0 — INSTALL (30 seconds)
+======================================
+
+1. Drag &quot;Lid Creak.app&quot; into /Applications.
+2. Right-click the app → Open (once). Gatekeeper refuses a plain double-click because
+   the app is ad-hoc signed, not notarised.
+
+   Terminal people can do the same thing with:
+     xattr -dr com.apple.quarantine &quot;/Applications/Lid Creak.app&quot;
+     open &quot;/Applications/Lid Creak.app&quot;
+
+3. The window opens. Press &quot;Test creak&quot; to hear it.
+
+REQUIREMENTS
+  macOS 13+ on Apple silicon.
+  FreeSlapMac in /Applications — the creak sample is that app&#x27;s, so it is not included here.
+  Without it the menu reads &quot;Test creak (no sound file)&quot;.
+
+IF YOU HEAR NOTHING
+  - Check the system output volume is not muted / not at 0.
+  - Press &quot;Test creak&quot; and read the log (menu → Open log).
+  - Run: &quot;/Applications/Lid Creak.app/Contents/MacOS/LidCreak&quot; --selftest
+    It prints the sensor, the sound source and the system volume, and exits 2 when muted.
+
+TURN IT OFF
+  Switch &quot;Creak sound&quot; off, or: defaults write com.isaac.lidcreak enabled -bool false
+  Quit: ⌘Q.
+
+Full details: README.md. Licence: MIT (see LICENSE). The creak audio belongs to FreeSlapMac.
+</code></pre></section><section class="pane" id="p2"><div class="phead"><div><h3>LidCreak.swift</h3><p class="note">the whole app: sensor, detector, audio, UI</p></div><div class="pact"><a class="mini" href="./LidCreak.swift" download>⬇ download</a><button class="mini" onclick="copyPane(2,this)">copy</button></div></div><div class="sha">sha256 e14c8de53ff951e0240271a5aa523287e7058360de85f4411909c51169f463e9</div><pre><code>// Lid Creak — a macOS app for the MacBook lid-angle sensor.
+//
+// Reads IOHID usage page 0x20 / usage 0x8A (feature report 1 -&gt; uint16 LE degrees) and plays
+// FreeSlapMac&#x27;s own creaking.mp3 while the lid moves. Supersedes the launchd + Python helper:
+// a real .app with a window (live angle, measured speed), a menu-bar item, a Creak sound
+// switch, a three-level sensitivity control, start-at-login, and a real Quit.
+//
+// The decision logic lives in Detector, a pure object fed (time, angle) samples, so the sensor
+// is only one caller. That is what makes the sensitivity testable without moving the machine:
+//
+//   speed is measured across a &gt;= 0.15 s span, not between two 50 ms samples, because the
+//   sensor reports WHOLE DEGREES and 1 deg in 50 ms reads as 20 deg/s of &quot;speed&quot; — pure
+//   quantisation. A 1 deg blip must not creak at the least sensitive setting.
+//
+//   LidCreak                 the app
+//   LidCreak --selftest      sensor + audio diagnostics, plays one creak, exit 0/2
+//   LidCreak --trigger-test  10 detector boundary assertions, exit 0/1
+//   LidCreak --simulate      8 scripted lid timelines through the same Detector, exit 0/1
+//   LidCreak --record N      log N seconds of real sensor samples
+//   LidCreak --once N        print N angle samples and exit (debugging)
+//   LidCreak --snapshot FILE render the window&#x27;s content into a PNG (no screen recording)
+//   LidCreak --login-item    add/remove the LaunchAgent
+//
+// No root, no kext, no private APIs: feature-report reads are unprivileged.
+
+import AppKit
+import AVFoundation
+import CoreFoundation
+import IOKit.hid
+import QuartzCore
+
+// MARK: - constants
+
+let kPage: Int32 = 0x20
+let kUsage: Int32 = 0x8A
+let kVersion = &quot;2.2.0&quot;
+let kBundleID = &quot;com.isaac.lidcreak&quot;
+let kRetrigger: TimeInterval = 1.4
+let kSampleHz: Double = 20
+let kSleepJumpDeg = 40.0
+let kMaxDT: TimeInterval = 0.5
+let kClipSeconds = 1.8
+
+// Speed is measured across a sliding window, not between two consecutive
+// samples. One 50 ms sample of 1° is 20 °/s of &quot;speed&quot; — pure quantisation,
+// not a creak — and that is why every sensitivity setting used to fire.
+let kWindow: TimeInterval = 0.35      // look back this far to measure how far it moved
+let kMinWindow: TimeInterval = 0.18   // don&#x27;t trust a span shorter than this
+let kSpeedWindow: TimeInterval = 0.15 // shorter span for speed: follows a quick push
+let kSpeedMin: TimeInterval = 0.10
+let kMinTravel: Double = 3.0          // a lid must actually move 3° to creak
+let kConfirmTicks = 2                 // and keep it up for ~100 ms
+
+enum Threshold: Double, CaseIterable {
+    case low = 35, normal = 22, high = 14
+    var label: String {
+        switch self {
+        case .low: return &quot;Low — 35 °/s&quot;
+        case .normal: return &quot;Normal — 22 °/s&quot;
+        case .high: return &quot;High — 14 °/s&quot;
+        }
+    }
+}
+
+// MARK: - log
+
+let logURL = FileManager.default.homeDirectoryForCurrentUser
+    .appendingPathComponent(&quot;Library/Logs/LidCreak.log&quot;)
+
+func logLine(_ s: String) {
+    let f = DateFormatter()
+    f.dateFormat = &quot;yyyy-MM-dd HH:mm:ss&quot;
+    let line = &quot;\(f.string(from: Date()))  \(s)\n&quot;
+    if let h = try? FileHandle(forWritingTo: logURL) {
+        h.seekToEndOfFile()
+        h.write(line.data(using: .utf8)!)
+        try? h.close()
+    } else {
+        try? line.write(to: logURL, atomically: true, encoding: .utf8)
+    }
+    FileHandle.standardError.write(line.data(using: .utf8)!)
+}
+
+// MARK: - sound
+
+/// Finds FreeSlapMac&#x27;s creaking.mp3, renders a trimmed + peak-normalised copy once, and plays it.
+final class CreakSound {
+    private(set) var sourceURL: URL?
+    private(set) var preparedURL: URL?
+    private(set) var peakBefore: Float = 0          // linear peak of the source
+    private(set) var gainApplied: Float = 1
+    private var players: [AVAudioPlayer] = []
+    private var next = 0
+
+    private static let candidates = [
+        &quot;/Applications/FreeSlapMac.app/Contents/Resources/Sounds/creaking.mp3&quot;,
+        &quot;/Applications/FreeSlapMac Silent.app/Contents/Resources/Sounds/creaking.mp3&quot;,
+        &quot;/Applications/SlapMac.app/Contents/Resources/Sounds/creaking.mp3&quot;,
+        &quot;/Applications/slapmac.app/Contents/Resources/Sounds/creaking.mp3&quot;,
+    ]
+
+    var supportDir: URL {
+        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        return base.appendingPathComponent(&quot;LidCreak&quot;, isDirectory: true)
+    }
+
+    func locate() {
+        for path in Self.candidates where FileManager.default.fileExists(atPath: path) {
+            sourceURL = URL(fileURLWithPath: path)
+            return
+        }
+        sourceURL = nil
+    }
+
+    /// Render &lt;support&gt;/creak.caf: first 1.8 s, normalised to -1 dBFS. Idempotent.
+    @discardableResult
+    func prepare() throws -&gt; URL? {
+        if sourceURL == nil { locate() }
+        guard let src = sourceURL else { return nil }
+        try FileManager.default.createDirectory(at: supportDir, withIntermediateDirectories: true)
+        let out = supportDir.appendingPathComponent(&quot;creak.wav&quot;)
+        let stale = supportDir.appendingPathComponent(&quot;creak.caf&quot;)
+        try? FileManager.default.removeItem(at: stale)
+        let outAttrs = (try? FileManager.default.attributesOfItem(atPath: out.path))?[.size] as? Int ?? 0
+        if outAttrs &gt; 0 {
+            // cache hit: recover the measured numbers so --selftest reports facts, not blanks
+            let side = supportDir.appendingPathComponent(&quot;prepared.json&quot;)
+            if let d = try? Data(contentsOf: side),
+               let j = try? JSONSerialization.jsonObject(with: d) as? [String: Any] {
+                peakBefore = Float(j[&quot;peak&quot;] as? Double ?? 0)
+                gainApplied = Float(j[&quot;gain&quot;] as? Double ?? 1)
+            }
+            preparedURL = out
+            return out
+        }
+
+        let file = try AVAudioFile(forReading: src)
+        let fmt = file.processingFormat
+        let maxFrames = AVAudioFrameCount(min(Double(file.length), fmt.sampleRate * Double(kClipSeconds)))
+        guard maxFrames &gt; 0, let buf = AVAudioPCMBuffer(pcmFormat: fmt, frameCapacity: maxFrames) else {
+            return nil
+        }
+        try file.read(into: buf)
+        guard let src_data = buf.floatChannelData else { return nil }
+        let ch = Int(fmt.channelCount)
+        let n = Int(buf.frameLength)
+        guard n &gt; 0, ch &gt; 0 else { return nil }
+
+        // find the peak so the gain is measured, not guessed
+        var peak: Float = 0
+        for c in 0..&lt;ch {
+            let p = src_data[c]
+            for i in 0..&lt;n { peak = max(peak, abs(p[i])) }
+        }
+        peakBefore = peak
+        guard peak &gt; 0.0001 else { return nil }
+        let target: Float = 0.891                       // -1 dBFS
+        let gain = min(20, target / peak)
+        gainApplied = gain
+
+        // interleave to 16-bit PCM and write the WAV container by hand: no format negotiation,
+        // nothing for CoreAudio to reject, and the gain maths is right here instead of implied.
+        var pcm = [Int16](repeating: 0, count: n * ch)
+        for i in 0..&lt;n {
+            for c in 0..&lt;ch {
+                let v = max(-1, min(1, src_data[c][i] * gain))
+                pcm[i * ch + c] = Int16(v * 32767.0)
+            }
+        }
+        var blob = Data()
+        let byteRate = UInt32(fmt.sampleRate) * UInt32(ch * 2)
+        let dataBytes = UInt32(pcm.count * 2)
+        func le32(_ v: UInt32) -&gt; Data { withUnsafeBytes(of: v.littleEndian) { Data($0) } }
+        func le16(_ v: UInt16) -&gt; Data { withUnsafeBytes(of: v.littleEndian) { Data($0) } }
+        blob.append(&quot;RIFF&quot;.data(using: .ascii)!)
+        blob.append(le32(36 + dataBytes))
+        blob.append(&quot;WAVEfmt &quot;.data(using: .ascii)!)
+        blob.append(le32(16))                            // PCM chunk size
+        blob.append(le16(1))                             // format = PCM
+        blob.append(le16(UInt16(ch)))
+        blob.append(le32(UInt32(fmt.sampleRate)))
+        blob.append(le32(byteRate))
+        blob.append(le16(UInt16(ch * 2)))                // block align
+        blob.append(le16(16))                            // bits per sample
+        blob.append(&quot;data&quot;.data(using: .ascii)!)
+        blob.append(le32(dataBytes))
+        pcm.withUnsafeBufferPointer { blob.append(Data(buffer: $0)) }
+        try blob.write(to: out)
+        let side = supportDir.appendingPathComponent(&quot;prepared.json&quot;)
+        let j: [String: Any] = [&quot;peak&quot;: Double(peak), &quot;gain&quot;: Double(gain),
+                                &quot;source&quot;: src.path, &quot;seconds&quot;: Double(n) / fmt.sampleRate]
+        if let d = try? JSONSerialization.data(withJSONObject: j, options: [.prettyPrinted]) {
+            try? d.write(to: side)
+        }
+        preparedURL = out
+        return out
+    }
+
+    func loadPlayers() {
+        players.removeAll()
+        guard let url = preparedURL ?? (try? prepare()) else { return }
+        for _ in 0..&lt;3 {
+            if let p = try? AVAudioPlayer(contentsOf: url) {
+                p.prepareToPlay()
+                players.append(p)
+            }
+        }
+        next = 0
+    }
+
+    var isReady: Bool { !players.isEmpty }
+
+    /// Play once with a per-move volume (0.55 quiet push .. 1.0 fast flop).
+    func play(volume: Float) {
+        guard !players.isEmpty else { return }
+        let p = players[next % players.count]
+        next += 1
+        p.stop()
+        p.currentTime = 0
+        p.volume = max(0.05, min(1, volume))
+        p.play()
+    }
+}
+
+// MARK: - sensor
+
+/// The decision core, separated from I/O so a scripted angle timeline
+/// (--simulate) can drive the exact code the lid drives at runtime.
+final class Detector {
+    var threshold: Double = Threshold.normal.rawValue
+    var enabled = true
+    private(set) var lastSpeed: Double = 0
+    private var hist: [(t: CFTimeInterval, a: Double)] = []
+    private var last: Double?
+    private var lastPlay: CFTimeInterval = -99
+    private var confirm = 0
+
+    func reset() {
+        hist.removeAll(); last = nil; confirm = 0; lastSpeed = 0
+    }
+
+    /// One sample in; measured speed out when a creak should fire.
+    func feed(t now: CFTimeInterval, angle a: Double) -&gt; Double? {
+        if let prev = last, abs(a - prev) &gt; Double(kSleepJumpDeg) { reset() }
+        hist.append((now, a))
+        while let f = hist.first, now - f.t &gt; kWindow * 2 { hist.removeFirst() }
+
+        // travel (did it really move?) uses the long span; speed (how fast?)
+        // uses a short span so a quick push is not averaged away — but the short
+        // span is still 0.15 s, so one 50 ms 1° sample reads 6.7 °/s, not 20.
+        var speed = 0.0
+        var travel = 0.0
+        if let ref = hist.first(where: { now - $0.t &lt;= kWindow }) ?? hist.first {
+            let dt = now - ref.t
+            if dt &gt;= kMinWindow { travel = abs(a - ref.a) }
+        }
+        if let ref = hist.first(where: { now - $0.t &lt;= kSpeedWindow }) ?? hist.first {
+            let dt = now - ref.t
+            if dt &gt;= kSpeedMin { speed = abs(a - ref.a) / dt }
+        }
+        lastSpeed = speed
+        last = a
+
+        let ok = LidSensor.shouldPlay(speed: speed, travel: travel, threshold: threshold,
+                                     enabled: enabled, sinceLast: now - lastPlay)
+        confirm = ok ? confirm + 1 : 0
+        guard confirm &gt;= kConfirmTicks else { return nil }
+        confirm = 0
+        lastPlay = now
+        return speed
+    }
+}
+
+final class LidSensor {
+    private var manager: IOHIDManager?
+    private var device: IOHIDDevice?
+    private var timer: DispatchSourceTimer?
+    private var lastTime: CFTimeInterval = 0
+    let detector = Detector()
+
+    var onCreak: ((Double) -&gt; Void)?               // fired on the main queue
+    var onUpdate: ((Double?, Double) -&gt; Void)?     // (angle, speed °/s) on the main queue
+    var threshold: Double = Threshold.normal.rawValue
+    var enabled = true
+    private(set) var lastSpeed: Double = 0
+    private(set) var lastAngleValue: Double?
+
+    func start() {
+        open()
+        let t = DispatchSource.makeTimerSource(queue: DispatchQueue.global(qos: .utility))
+        t.schedule(deadline: .now(), repeating: 1.0 / kSampleHz, leeway: .milliseconds(20))
+        t.setEventHandler { [weak self] in self?.tick() }
+        t.resume()
+        timer = t
+    }
+
+    func stop() {
+        timer?.cancel(); timer = nil
+        close()
+    }
+
+    private func open() {
+        let mgr = IOHIDManagerCreate(kCFAllocatorDefault, IOOptionBits(kIOHIDOptionsTypeNone))
+        let matching: [String: Any] = [
+            kIOHIDDeviceUsagePageKey: kPage,
+            kIOHIDDeviceUsageKey: kUsage,
+        ]
+        IOHIDManagerSetDeviceMatching(mgr, matching as CFDictionary)
+        IOHIDManagerOpen(mgr, IOOptionBits(kIOHIDOptionsTypeNone))
+        manager = mgr
+        attach()
+    }
+
+    private func attach() {
+        guard device == nil, let mgr = manager else { return }
+        guard let set = IOHIDManagerCopyDevices(mgr) as? Set&lt;IOHIDDevice&gt;, !set.isEmpty else { return }
+        for dev in set {
+            if IOHIDDeviceOpen(dev, IOOptionBits(kIOHIDOptionsTypeNone)) == kIOReturnSuccess {
+                device = dev
+                logLine(&quot;sensor attached&quot;)
+                return
+            }
+        }
+    }
+
+    private func close() {
+        if let d = device {
+            IOHIDDeviceClose(d, IOOptionBits(kIOHIDOptionsTypeNone))
+            device = nil
+        }
+        if let m = manager {
+            IOHIDManagerClose(m, IOOptionBits(kIOHIDOptionsTypeNone))
+            manager = nil
+        }
+    }
+
+    private func readAngle() -&gt; Double? {
+        if device == nil { attach() }
+        guard let d = device else { return nil }
+        var buf = [UInt8](repeating: 0, count: 8)
+        var len = 8
+        let r = buf.withUnsafeMutableBufferPointer { ptr in
+            IOHIDDeviceGetReport(d, kIOHIDReportTypeFeature, 1, ptr.baseAddress!, &amp;len)
+        }
+        guard r == kIOReturnSuccess, len &gt;= 3 else {
+            if r != kIOReturnSuccess { close() }          // lid closed: re-enumerate later
+            return nil
+        }
+        return Double(buf[1]) + Double(buf[2]) * 256
+    }
+
+    /// Pure decision function — also exercised by --trigger-test.
+    /// Three gates: the lid has to travel far enough (kills 1–2° jitter), fast
+    /// enough for the chosen sensitivity, and not have creaked in the last 1.4 s.
+    static func shouldPlay(speed: Double, travel: Double, threshold: Double,
+                           enabled: Bool, sinceLast: TimeInterval) -&gt; Bool {
+        guard enabled, sinceLast &gt;= kRetrigger else { return false }
+        guard travel &gt;= kMinTravel else { return false }
+        return speed &gt;= threshold
+    }
+
+    private func tick() {
+        let now = CACurrentMediaTime()
+        let angle = readAngle()
+
+        if let a = angle {
+            lastAngleValue = a
+            detector.threshold = threshold
+            detector.enabled = enabled
+            if let speed = detector.feed(t: now, angle: a) {
+                let cb = onCreak
+                DispatchQueue.main.async { cb?(speed) }
+            }
+            lastSpeed = detector.lastSpeed
+        } else {
+            detector.reset()
+            lastSpeed = 0
+        }
+        lastTime = now
+        let cb = onUpdate
+        let a2 = lastAngleValue
+        let s2 = lastSpeed
+        DispatchQueue.main.async { cb?(a2, s2) }
+    }
+}
+
+// MARK: - login item
+
+enum LoginItem {
+    static var plistURL: URL {
+        FileManager.default.homeDirectoryForCurrentUser
+            .appendingPathComponent(&quot;Library/LaunchAgents/\(kBundleID).menubar.plist&quot;)
+    }
+    static var isEnabled: Bool { FileManager.default.fileExists(atPath: plistURL.path) }
+
+    static func setEnabled(_ on: Bool) {
+        if on {
+            guard let exe = Bundle.main.executablePath else { return }
+            let plist: [String: Any] = [
+                &quot;Label&quot;: &quot;\(kBundleID).menubar&quot;,
+                &quot;ProgramArguments&quot;: [exe],
+                &quot;RunAtLoad&quot;: true,
+                &quot;ProcessType&quot;: &quot;Interactive&quot;,
+            ]
+            try? FileManager.default.createDirectory(
+                at: plistURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+            if let data = try? PropertyListSerialization.data(fromPropertyList: plist,
+                                                              format: .xml, options: 0) {
+                try? data.write(to: plistURL)
+            }
+        } else {
+            try? FileManager.default.removeItem(at: plistURL)
+        }
+    }
+}
+
+// MARK: - window
+
+// A real window. The first version was a menu-bar-only accessory app, which
+// double-clicked into nothing visible — from the outside it looked broken.
+final class MainWindowController: NSObject, NSWindowDelegate {
+    private(set) var window: NSWindow
+
+    private let angleField = NSTextField(labelWithString: &quot;—&quot;)
+    private let speedField = NSTextField(labelWithString: &quot;reading lid sensor…&quot;)
+    private let creaksField = NSTextField(labelWithString: &quot;no creaks yet&quot;)
+    private let switchControl = NSSwitch()
+    private let switchLabel = NSTextField(labelWithString: &quot;Creak sound&quot;)
+    private let testButton = NSButton(title: &quot;Test creak&quot;, target: nil, action: nil)
+    private let sensControl: NSSegmentedControl
+    private let loginCheck = NSButton(checkboxWithTitle: &quot;Start at login&quot;, target: nil, action: nil)
+    private let revealButton = NSButton(title: &quot;Sound file&quot;, target: nil, action: nil)
+    private let footerField = NSTextField(labelWithString: &quot;&quot;)
+
+    var onToggle: ((Bool) -&gt; Void)?
+    var onTest: (() -&gt; Void)?
+    var onSensitivity: ((Double) -&gt; Void)?
+    var onLogin: ((Bool) -&gt; Void)?
+    var onReveal: (() -&gt; Void)?
+
+    override init() {
+        sensControl = NSSegmentedControl(labels: Threshold.allCases.map { $0.label },
+                                         trackingMode: .selectOne, target: nil, action: nil)
+        window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 480, height: 372),
+                          styleMask: [.titled, .closable, .miniaturizable],
+                          backing: .buffered, defer: false)
+        super.init()
+        window.title = &quot;Lid Creak&quot;
+        window.isReleasedWhenClosed = false
+        window.delegate = self
+        build()
+        window.center()
+    }
+
+    // MARK: build
+
+    private func spacer() -&gt; NSView {
+        let v = NSView()
+        v.translatesAutoresizingMaskIntoConstraints = false
+        v.setContentHuggingPriority(NSLayoutConstraint.Priority(1), for: .horizontal)
+        v.widthAnchor.constraint(greaterThanOrEqualToConstant: 8).isActive = true
+        return v
+    }
+
+    private func row(_ views: [NSView], spacing: CGFloat = 10) -&gt; NSStackView {
+        let s = NSStackView(views: views)
+        s.orientation = .horizontal
+        s.alignment = .centerY
+        s.spacing = spacing
+        return s
+    }
+
+    private func build() {
+        guard let content = window.contentView else { return }
+        content.wantsLayer = true
+
+        angleField.font = .monospacedDigitSystemFont(ofSize: 52, weight: .semibold)
+        angleField.textColor = .labelColor
+        angleField.setContentHuggingPriority(.init(999), for: .horizontal)
+
+        speedField.font = .systemFont(ofSize: 13, weight: .regular)
+        speedField.textColor = .secondaryLabelColor
+        creaksField.font = .systemFont(ofSize: 13, weight: .regular)
+        creaksField.textColor = .secondaryLabelColor
+
+        let metrics = NSStackView(views: [speedField, creaksField])
+        metrics.orientation = .vertical
+        metrics.alignment = .leading
+        metrics.spacing = 3
+
+        let header = row([angleField, metrics], spacing: 20)
+
+        switchLabel.font = .systemFont(ofSize: 14, weight: .medium)
+        switchControl.target = self
+        switchControl.action = #selector(toggled(_:))
+        switchControl.controlSize = .large
+
+        testButton.target = self
+        testButton.action = #selector(testPressed)
+        testButton.bezelStyle = .rounded
+        testButton.controlSize = .large
+        testButton.keyEquivalent = &quot;t&quot;
+        testButton.keyEquivalentModifierMask = []
+        testButton.bezelColor = .controlAccentColor
+        testButton.contentTintColor = .white
+
+        let toggleRow = row([switchControl, switchLabel, spacer(), testButton])
+
+        let sensLabel = NSTextField(labelWithString: &quot;Sensitivity&quot;)
+        sensLabel.font = .systemFont(ofSize: 14, weight: .medium)
+        sensControl.target = self
+        sensControl.action = #selector(sensChanged(_:))
+        sensControl.segmentStyle = .rounded
+        let sensRow = row([sensLabel, spacer(), sensControl])
+
+        loginCheck.font = .systemFont(ofSize: 13)
+        loginCheck.target = self
+        loginCheck.action = #selector(loginToggled(_:))
+        revealButton.target = self
+        revealButton.action = #selector(revealPressed)
+        revealButton.bezelStyle = .rounded
+        revealButton.controlSize = .small
+        revealButton.font = .systemFont(ofSize: 11)
+        let bottomRow = row([loginCheck, spacer(), revealButton])
+
+        footerField.font = .systemFont(ofSize: 11)
+        footerField.textColor = .tertiaryLabelColor
+        footerField.lineBreakMode = .byTruncatingMiddle
+
+        let root = NSStackView(views: [header, toggleRow, sensRow, bottomRow, footerField])
+        root.orientation = .vertical
+        root.alignment = .leading
+        root.spacing = 18
+        root.edgeInsets = NSEdgeInsets(top: 24, left: 24, bottom: 20, right: 24)
+        root.translatesAutoresizingMaskIntoConstraints = false
+        content.addSubview(root)
+
+        NSLayoutConstraint.activate([
+            root.leadingAnchor.constraint(equalTo: content.leadingAnchor),
+            root.trailingAnchor.constraint(equalTo: content.trailingAnchor),
+            root.topAnchor.constraint(equalTo: content.topAnchor),
+            root.bottomAnchor.constraint(lessThanOrEqualTo: content.bottomAnchor),
+            header.widthAnchor.constraint(equalTo: root.widthAnchor, constant: -48),
+            toggleRow.widthAnchor.constraint(equalTo: root.widthAnchor, constant: -48),
+            sensRow.widthAnchor.constraint(equalTo: root.widthAnchor, constant: -48),
+            bottomRow.widthAnchor.constraint(equalTo: root.widthAnchor, constant: -48),
+            footerField.widthAnchor.constraint(equalTo: root.widthAnchor, constant: -48),
+        ])
+
+        update(angle: nil, speed: 0, creaks: 0, enabled: true,
+               threshold: Threshold.normal.rawValue, soundReady: false, soundPath: nil)
+
+        content.layoutSubtreeIfNeeded()
+        let fit = root.fittingSize
+        window.setContentSize(NSSize(width: 480, height: max(fit.height, 240)))
+    }
+
+    var debugSwitchOn: Bool { switchControl.state == .on }
+    var debugFit: String { String(format: &quot;%.0fx%.0f&quot;, window.contentView?.fittingSize.width ?? 0, window.contentView?.fittingSize.height ?? 0) }
+
+    // MARK: state
+
+    func update(angle: Double?, speed: Double, creaks: Int, enabled: Bool,
+                threshold: Double, soundReady: Bool, soundPath: String?) {
+        if let a = angle {
+            angleField.stringValue = String(format: &quot;%.0f°&quot;, a)
+            let moving = speed &gt;= threshold
+            speedField.stringValue = moving
+                ? String(format: &quot;lid moving %.0f °/s&quot;, speed)
+                : String(format: &quot;lid %.0f ° · still&quot;, a)
+        } else {
+            angleField.stringValue = &quot;—&quot;
+            speedField.stringValue = &quot;lid closed or not readable&quot;
+        }
+        creaksField.stringValue = creaks == 1 ? &quot;1 creak&quot; : &quot;\(creaks) creaks&quot;
+        switchControl.state = enabled ? .on : .off
+        switchControl.needsDisplay = true
+        switchLabel.textColor = enabled ? .labelColor : .secondaryLabelColor
+        testButton.isEnabled = soundReady
+        testButton.title = soundReady ? &quot;Test creak&quot; : &quot;No sound file&quot;
+        for (i, t) in Threshold.allCases.enumerated() {
+            sensControl.setSelected(abs(threshold - t.rawValue) &lt; 0.01, forSegment: i)
+        }
+        loginCheck.state = LoginItem.isEnabled ? .on : .off
+        revealButton.isEnabled = soundPath != nil
+        footerField.stringValue = soundReady
+            ? &quot;creak: \(soundPath ?? &quot;&quot;)\nv\(kVersion)&quot;
+            : &quot;creak sound not found — install FreeSlapMac, then reopen\nv\(kVersion)&quot;
+        footerField.maximumNumberOfLines = 2
+    }
+
+    // MARK: actions
+
+    @objc private func toggled(_ sender: NSSwitch) {
+        onToggle?(sender.state == .on)
+    }
+
+    @objc private func testPressed() { onTest?() }
+    @objc private func revealPressed() { onReveal?() }
+
+    @objc private func loginToggled(_ sender: NSButton) {
+        onLogin?(sender.state == .on)
+    }
+
+    @objc private func sensChanged(_ sender: NSSegmentedControl) {
+        let i = sender.selectedSegment
+        guard i &gt;= 0 &amp;&amp; i &lt; Threshold.allCases.count else { return }
+        onSensitivity?(Threshold.allCases[i].rawValue)
+    }
+
+    // MARK: show
+
+    func show() {
+        window.collectionBehavior.insert(.moveToActiveSpace)
+        NSApp.activate(ignoringOtherApps: true)
+        // a background launch can be denied focus; ask the running app directly too
+        NSRunningApplication.current.activate(options: [.activateAllWindows, .activateIgnoringOtherApps])
+        window.makeKeyAndOrderFront(nil)
+        window.orderFrontRegardless()
+        logLine(&quot;window shown: visible=\(window.isVisible) &quot;
+                + &quot;frame=\(Int(window.frame.width))x\(Int(window.frame.height)) &quot;
+                + &quot;policy=\(NSApp.activationPolicy().rawValue)&quot;)
+        // occlusionState is the honest answer to &quot;can the user actually see it?&quot;
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { [weak self] in
+            guard let self else { return }
+            let w = self.window
+            let occ = w.occlusionState.contains(.visible) ? &quot;visible&quot; : &quot;NOT visible&quot;
+            let scr = w.screen.map { &quot;\(Int($0.frame.width))x\(Int($0.frame.height))&quot; } ?? &quot;no screen&quot;
+            if !w.isOnActiveSpace || !w.occlusionState.contains(.visible) {
+                w.collectionBehavior.insert(.moveToActiveSpace)
+                w.orderFrontRegardless()
+                NSRunningApplication.current.activate(options: [.activateAllWindows, .activateIgnoringOtherApps])
+            }
+            logLine(&quot;window states: occlusion=\(occ) onScreen=\(w.isOnActiveSpace) &quot;
+                    + &quot;key=\(w.isKeyWindow) screen=\(scr) origin=\(Int(w.frame.origin.x)),\(Int(w.frame.origin.y))&quot;)
+        }
+    }
+
+    func windowShouldClose(_ sender: NSWindow) -&gt; Bool {
+        // closing hides the window; the app keeps creaking from the menu bar
+        sender.orderOut(nil)
+        logLine(&quot;window closed (still running in menu bar)&quot;)
+        return false
+    }
+}
+
+// MARK: - app
+
+final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
+    private var statusItem: NSStatusItem!
+    private var windowController: MainWindowController!
+    private let sensor = LidSensor()
+    private let sound = CreakSound()
+    private var creakCount = 0
+
+    private var enabled: Bool {
+        get { UserDefaults.standard.object(forKey: &quot;enabled&quot;) as? Bool ?? true }
+        set { UserDefaults.standard.set(newValue, forKey: &quot;enabled&quot;) }
+    }
+    private var threshold: Double {
+        get { UserDefaults.standard.object(forKey: &quot;threshold&quot;) as? Double ?? Threshold.normal.rawValue }
+        set { UserDefaults.standard.set(newValue, forKey: &quot;threshold&quot;) }
+    }
+
+    func applicationDidFinishLaunching(_ n: Notification) {
+        NSApp.setActivationPolicy(.regular)
+        buildMainMenu()
+
+        windowController = MainWindowController()
+        windowController.onToggle = { [weak self] on in self?.setEnabled(on) }
+        windowController.onTest = { [weak self] in self?.fireCreak(speed: 40) }
+        windowController.onSensitivity = { [weak self] v in self?.setThresholdValue(v) }
+        windowController.onLogin = { [weak self] on in
+            LoginItem.setEnabled(on)
+            logLine(&quot;start at login=\(LoginItem.isEnabled)&quot;)
+            self?.refreshWindow()
+        }
+        windowController.onReveal = { [weak self] in self?.revealSound() }
+
+        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        if let button = statusItem.button {
+            if let img = menuIcon(active: true) {
+                button.image = img
+                button.image?.isTemplate = true
+            } else {
+                button.title = &quot;Lid&quot;          // never leave an invisible item in the bar
+            }
+            button.toolTip = &quot;Lid Creak&quot;
+        }
+        let menu = NSMenu()
+        menu.delegate = self
+        statusItem.menu = menu
+        rebuild(menu)
+
+        do {
+            try sound.prepare()
+        } catch {
+            logLine(&quot;sound prepare failed: \(error)&quot;)
+        }
+        sound.loadPlayers()
+        if !sound.isReady { logLine(&quot;no creak sound available — is FreeSlapMac installed?&quot;) }
+
+        sensor.threshold = threshold
+        sensor.enabled = enabled
+        sensor.onCreak = { [weak self] speed in self?.fireCreak(speed: speed) }
+        sensor.onUpdate = { [weak self] _, _ in
+            self?.refreshLiveItem()
+            self?.refreshWindow()
+        }
+        sensor.start()
+        logLine(&quot;started v\(kVersion) (enabled=\(enabled) threshold=\(Int(threshold)) &quot;
+                + &quot;sound=\(sound.sourceURL?.path ?? &quot;none&quot;))&quot;)
+        refreshWindow()
+        windowController.show()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
+            guard let self else { return }
+            let f = self.statusItem.button?.window?.frame ?? .zero
+            logLine(&quot;menu bar item: icon=\(self.statusItem.button?.image != nil ? &quot;yes&quot; : &quot;text&quot;) &quot;
+                    + &quot;frame=\(Int(f.width))x\(Int(f.height)) at x=\(Int(f.origin.x)) &quot;
+                    + &quot;visible=\(self.statusItem.isVisible)&quot;)
+        }
+        let out = systemAudio()
+        if out.volume == 0 || out.muted {
+            logLine(&quot;WARNING: system output volume=\(out.volume) muted=\(out.muted) — creaks will be inaudible&quot;)
+        }
+        NotificationCenter.default.addObserver(
+            forName: NSWorkspace.willSleepNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            self?.sensor.stop()
+            logLine(&quot;sleep: sensor closed&quot;)
+        }
+        NotificationCenter.default.addObserver(
+            forName: NSWorkspace.didWakeNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            self?.sensor.start()
+            logLine(&quot;wake: sensor reopened&quot;)
+        }
+    }
+
+    func applicationWillTerminate(_ n: Notification) {
+        sensor.stop()
+        logLine(&quot;quit&quot;)
+    }
+
+    // double-clicking the app while it is already running must re-open the window
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -&gt; Bool {
+        windowController?.show()
+        logLine(&quot;reopen: window brought back (hadVisible=\(flag))&quot;)
+        return true
+    }
+
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -&gt; Bool {
+        false
+    }
+
+    private func buildMainMenu() {
+        let main = NSMenu()
+        let appItem = NSMenuItem()
+        main.addItem(appItem)
+        let appMenu = NSMenu()
+        let about = NSMenuItem(title: &quot;About Lid Creak&quot;, action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: &quot;&quot;)
+        appMenu.addItem(about)
+        appMenu.addItem(.separator())
+        let hide = NSMenuItem(title: &quot;Hide Lid Creak&quot;, action: #selector(NSApplication.hide(_:)), keyEquivalent: &quot;h&quot;)
+        appMenu.addItem(hide)
+        appMenu.addItem(.separator())
+        let quitItem = NSMenuItem(title: &quot;Quit Lid Creak&quot;, action: #selector(quit), keyEquivalent: &quot;q&quot;)
+        quitItem.target = self
+        appMenu.addItem(quitItem)
+        appItem.submenu = appMenu
+
+        let windowItem = NSMenuItem()
+        main.addItem(windowItem)
+        let windowMenu = NSMenu(title: &quot;Window&quot;)
+        let min = NSMenuItem(title: &quot;Minimize&quot;, action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: &quot;m&quot;)
+        windowMenu.addItem(min)
+        windowItem.submenu = windowMenu
+        NSApp.mainMenu = main
+        NSApp.windowsMenu = windowMenu
+    }
+
+    private func refreshWindow() {
+        guard windowController != nil else { return }
+        windowController.update(angle: sensor.lastAngleValue,
+                                speed: sensor.lastSpeed,
+                                creaks: creakCount,
+                                enabled: enabled,
+                                threshold: threshold,
+                                soundReady: sound.isReady,
+                                soundPath: sound.sourceURL?.path)
+    }
+
+    private func setEnabled(_ on: Bool) {
+        enabled = on
+        sensor.enabled = on
+        statusItem.button?.image = menuIcon(active: on)
+        logLine(&quot;enabled=\(on)&quot;)
+        refreshWindow()
+    }
+
+    private func setThresholdValue(_ v: Double) {
+        threshold = v
+        sensor.threshold = v
+        logLine(&quot;threshold=\(Int(v)) °/s&quot;)
+        refreshWindow()
+    }
+
+    // MARK: menu
+
+    private func menuIcon(active: Bool) -&gt; NSImage? {
+        let name = active ? &quot;speaker.wave.2&quot; : &quot;speaker.slash&quot;
+        let img = NSImage(systemSymbolName: name, accessibilityDescription: &quot;Lid Creak&quot;)
+        img?.isTemplate = true
+        return img
+    }
+
+    private func rebuild(_ menu: NSMenu) {
+        menu.removeAllItems()
+
+        let open = NSMenuItem(title: &quot;Open Lid Creak&quot;, action: #selector(openWindow), keyEquivalent: &quot;o&quot;)
+        open.target = self
+        menu.addItem(open)
+        menu.addItem(.separator())
+
+        let toggle = NSMenuItem(title: &quot;Creak sound&quot;, action: #selector(toggleEnabled), keyEquivalent: &quot;&quot;)
+        toggle.target = self
+        toggle.state = enabled ? .on : .off
+        menu.addItem(toggle)
+
+        let test = NSMenuItem(title: sound.isReady ? &quot;Test creak&quot; : &quot;Test creak (no sound file)&quot;,
+                              action: #selector(testCreak), keyEquivalent: &quot;&quot;)
+        test.target = self
+        test.isEnabled = sound.isReady
+        menu.addItem(test)
+        menu.addItem(.separator())
+
+        let live = NSMenuItem(title: liveTitle(), action: nil, keyEquivalent: &quot;&quot;)
+        live.isEnabled = false
+        live.tag = 100
+        menu.addItem(live)
+
+        let sens = NSMenuItem(title: &quot;Sensitivity&quot;, action: nil, keyEquivalent: &quot;&quot;)
+        let sub = NSMenu()
+        for t in Threshold.allCases {
+            let it = NSMenuItem(title: t.label, action: #selector(setThreshold(_:)), keyEquivalent: &quot;&quot;)
+            it.target = self
+            it.representedObject = t.rawValue
+            it.state = (abs(threshold - t.rawValue) &lt; 0.01) ? .on : .off
+            sub.addItem(it)
+        }
+        sens.submenu = sub
+        menu.addItem(sens)
+        menu.addItem(.separator())
+
+        let login = NSMenuItem(title: &quot;Start at login&quot;, action: #selector(toggleLogin), keyEquivalent: &quot;&quot;)
+        login.target = self
+        login.state = LoginItem.isEnabled ? .on : .off
+        menu.addItem(login)
+
+        let reveal = NSMenuItem(title: &quot;Reveal sound file&quot;, action: #selector(revealSound), keyEquivalent: &quot;&quot;)
+        reveal.target = self
+        reveal.isEnabled = sound.preparedURL != nil
+        menu.addItem(reveal)
+
+        let logItem = NSMenuItem(title: &quot;Open log&quot;, action: #selector(openLog), keyEquivalent: &quot;&quot;)
+        logItem.target = self
+        menu.addItem(logItem)
+        menu.addItem(.separator())
+
+        let quit = NSMenuItem(title: &quot;Quit Lid Creak&quot;, action: #selector(quit), keyEquivalent: &quot;q&quot;)
+        quit.target = self
+        menu.addItem(quit)
+    }
+
+    func menuNeedsUpdate(_ menu: NSMenu) {
+        rebuild(menu)
+    }
+
+    private func liveTitle() -&gt; String {
+        guard sensor.lastAngleValue != nil else { return &quot;Lid: closed / not found&quot; }
+        let a = sensor.lastAngleValue!
+        let s = sensor.lastSpeed
+        let state = s &gt;= threshold ? &quot;moving \(Int(s.rounded())) °/s&quot; : &quot;still&quot;
+        return String(format: &quot;Lid: %.0f°  ·  %@  ·  %d creaks&quot;, a, state, creakCount)
+    }
+
+    // MARK: actions
+
+    @objc private func toggleEnabled() {
+        setEnabled(!enabled)
+        statusItem.menu?.item(withTag: 100)?.title = liveTitle()
+    }
+
+    @objc private func testCreak() {
+        fireCreak(speed: 40)
+    }
+
+    @objc private func setThreshold(_ item: NSMenuItem) {
+        guard let v = item.representedObject as? Double else { return }
+        setThresholdValue(v)
+    }
+
+    @objc private func toggleLogin() {
+        LoginItem.setEnabled(!LoginItem.isEnabled)
+        logLine(&quot;start at login=\(LoginItem.isEnabled)&quot;)
+        refreshWindow()
+    }
+
+    @objc private func openWindow() {
+        windowController.show()
+    }
+
+    @objc private func revealSound() {
+        if let u = sound.preparedURL { NSWorkspace.shared.activateFileViewerSelecting([u]) }
+    }
+
+    @objc private func openLog() {
+        NSWorkspace.shared.open(logURL)
+    }
+
+    @objc private func quit() {
+        NSApp.terminate(nil)
+    }
+
+    // called from the sensor queue&#x27;s main-hop
+    func fireCreak(speed: Double) {
+        guard enabled else { return }
+        let vol = Float(min(1.0, 0.55 + speed / 120.0))
+        sound.play(volume: vol)
+        creakCount += 1
+        logLine(String(format: &quot;creak vol=%.2f speed=%.0f deg/s&quot;, vol, speed))
+        if let m = statusItem.menu?.item(withTag: 100) { m.title = liveTitle() }
+        refreshWindow()
+    }
+
+    func refreshLiveItem() {
+        if let m = statusItem.menu?.item(withTag: 100) { m.title = liveTitle() }
+    }
+}
+
+// MARK: - audio state
+
+func systemAudio() -&gt; (volume: Int, muted: Bool) {
+    var vol = -1, muted = false
+    let script = NSAppleScript(source: &quot;output volume of (get volume settings)&quot;)
+    var err: NSDictionary?
+    if let r = script?.executeAndReturnError(&amp;err) { vol = Int(r.int32Value) }
+    let m = NSAppleScript(source: &quot;output muted of (get volume settings)&quot;)
+    if let r = m?.executeAndReturnError(&amp;err) { muted = r.booleanValue }
+    return (vol, muted)
+}
+
+// MARK: - entry
+
+let args = CommandLine.arguments
+
+if let li = args.firstIndex(of: &quot;--login-item&quot;), let v = args[safe: li + 1] {
+    LoginItem.setEnabled(v.lowercased() == &quot;on&quot;)
+    print(&quot;start at login: \(LoginItem.isEnabled ? &quot;on&quot; : &quot;off&quot;) (\(LoginItem.plistURL.path))&quot;)
+    exit(LoginItem.isEnabled == (v.lowercased() == &quot;on&quot;) ? 0 : 1)
+}
+
+if args.contains(&quot;--trigger-test&quot;) {
+    var fails = 0
+    func expect(_ label: String, _ got: Bool, _ want: Bool) {
+        let ok = got == want
+        if !ok { fails += 1 }
+        print(String(format: &quot;%-52@ %@&quot;, label as NSString, ok ? &quot;PASS&quot; : &quot;FAIL (got \(got))&quot;))
+    }
+    let low = Threshold.low.rawValue, norm = Threshold.normal.rawValue, high = Threshold.high.rawValue
+    // the exact complaint: a 1° nudge must never creak, at any sensitivity
+    expect(&quot;1° travel @ 20 °/s, High (the old bug)      -&gt; no&quot;,
+           LidSensor.shouldPlay(speed: 20, travel: 1, threshold: high, enabled: true, sinceLast: 5), false)
+    expect(&quot;2.9° travel @ 80 °/s, High                  -&gt; no&quot;,
+           LidSensor.shouldPlay(speed: 80, travel: 2.9, threshold: high, enabled: true, sinceLast: 5), false)
+    expect(&quot;3.5° travel @ 45 °/s, Low                   -&gt; yes&quot;,
+           LidSensor.shouldPlay(speed: 45, travel: 3.5, threshold: low, enabled: true, sinceLast: 5), true)
+    expect(&quot;3.5° travel @ 20 °/s, Normal (too slow)     -&gt; no&quot;,
+           LidSensor.shouldPlay(speed: 20, travel: 3.5, threshold: norm, enabled: true, sinceLast: 5), false)
+    expect(&quot;3.5° travel @ 25 °/s, Normal                -&gt; yes&quot;,
+           LidSensor.shouldPlay(speed: 25, travel: 3.5, threshold: norm, enabled: true, sinceLast: 5), true)
+    expect(&quot;12° travel @ 80 °/s, Low                    -&gt; yes&quot;,
+           LidSensor.shouldPlay(speed: 80, travel: 12, threshold: low, enabled: true, sinceLast: 5), true)
+    expect(&quot;8° travel @ 12 °/s, High (gentle, too slow) -&gt; no&quot;,
+           LidSensor.shouldPlay(speed: 12, travel: 8, threshold: high, enabled: true, sinceLast: 5), false)
+    expect(&quot;8° travel @ 15 °/s, High                    -&gt; yes&quot;,
+           LidSensor.shouldPlay(speed: 15, travel: 8, threshold: high, enabled: true, sinceLast: 5), true)
+    expect(&quot;3.5° travel @ 45 °/s, disabled              -&gt; no&quot;,
+           LidSensor.shouldPlay(speed: 45, travel: 3.5, threshold: low, enabled: false, sinceLast: 5), false)
+    expect(&quot;3.5° travel @ 45 °/s, 0.5 s since last      -&gt; no&quot;,
+           LidSensor.shouldPlay(speed: 45, travel: 3.5, threshold: low, enabled: true, sinceLast: 0.5), false)
+    print(fails == 0 ? &quot;10/10 PASS&quot; : &quot;\(fails) FAILED&quot;)
+    exit(fails == 0 ? 0 : 1)
+}
+
+if args.contains(&quot;--simulate&quot;) {
+    // Drive the real Detector with scripted lid timelines: the same code path
+    // the IOHID samples go through, without needing a human to move the lid.
+    func timeline(_ segs: [(Double, Double, Double)]) -&gt; [(Double, Double)] {
+        var out: [(Double, Double)] = []
+        var t = 0.0
+        let step = 1.0 / kSampleHz
+        for (secs, from, to) in segs {
+            var elapsed = 0.0
+            while elapsed &lt;= secs + 1e-9 {
+                let f = secs &lt;= 0 ? 1 : min(1, elapsed / secs)
+                out.append((t, from + (to - from) * f))
+                t += step
+                elapsed += step
+            }
+        }
+        return out
+    }
+
+    func run(_ label: String, threshold: Threshold, _ segs: [(Double, Double, Double)],
+             expectFire: Bool) -&gt; Bool {
+        let d = Detector()
+        d.threshold = threshold.rawValue
+        d.enabled = true
+        var fires = 0
+        var peak = 0.0
+        for (t, a) in timeline(segs) {
+            if let sp = d.feed(t: t, angle: a) { fires += 1; peak = max(peak, sp) }
+            peak = max(peak, d.lastSpeed)
+        }
+        let ok = (fires &gt; 0) == expectFire
+        print(String(format: &quot;%-44@ fires=%d peak=%.1f °/s  %@&quot;,
+                     label as NSString, fires, peak, ok ? &quot;PASS&quot; : &quot;FAIL&quot;))
+        return ok
+    }
+
+    var ok = true
+    ok = run(&quot;1° blip then held still&quot;, threshold: .high,
+             [(2, 115, 115), (0, 115, 116), (1.5, 116, 116)], expectFire: false) &amp;&amp; ok
+    ok = run(&quot;1° every 300 ms (slow creep)&quot;, threshold: .high,
+             [(1, 115, 115), (0.3, 115, 116), (0.3, 116, 117), (0.3, 117, 118),
+              (1.5, 118, 118)], expectFire: false) &amp;&amp; ok
+    ok = run(&quot;12 °/s opening, High (needs 14)&quot;, threshold: .high,
+             [(1, 115, 115), (1.5, 115, 133), (1, 133, 133)], expectFire: false) &amp;&amp; ok
+    ok = run(&quot;3° tap in 150 ms, High (a tap, not a slide)&quot;, threshold: .high,
+             [(1, 115, 115), (0.15, 115, 118), (1, 118, 118)], expectFire: false) &amp;&amp; ok
+    ok = run(&quot;16 °/s sustained 2 s, High (gentle slide)&quot;, threshold: .high,
+             [(1, 115, 115), (2, 115, 147), (1, 147, 147)], expectFire: true) &amp;&amp; ok
+    ok = run(&quot;22 °/s opening, Normal&quot;, threshold: .normal,
+             [(1, 115, 115), (1.5, 115, 148), (1, 148, 148)], expectFire: true) &amp;&amp; ok
+    ok = run(&quot;80 °/s slam, Low&quot;, threshold: .low,
+             [(1, 115, 115), (0.5, 115, 155), (1, 155, 155)], expectFire: true) &amp;&amp; ok
+    ok = run(&quot;20 °/s opening, Low (needs 35)&quot;, threshold: .low,
+             [(1, 115, 115), (1.5, 115, 145), (1, 145, 145)], expectFire: false) &amp;&amp; ok
+    print(ok ? &quot;SIMULATE PASS&quot; : &quot;SIMULATE FAIL&quot;)
+    exit(ok ? 0 : 1)
+}
+
+if let ri = args.firstIndex(of: &quot;--record&quot;) {
+    // raw sensor timeline, for measuring real noise and real lid motion
+    let secs = Double(args[safe: ri + 1] ?? &quot;10&quot;) ?? 10
+    let s = LidSensor()
+    s.start()
+    let t0 = CACurrentMediaTime()
+    var rows: [String] = []
+    while CACurrentMediaTime() - t0 &lt; secs {
+        RunLoop.current.run(until: Date().addingTimeInterval(1.0 / kSampleHz))
+        let t = CACurrentMediaTime() - t0
+        rows.append(String(format: &quot;%.3f %@&quot;, t,
+                           s.lastAngleValue.map { String(format: &quot;%.0f&quot;, $0) } ?? &quot;nil&quot;))
+    }
+    s.stop()
+    print(rows.joined(separator: &quot;\n&quot;))
+    exit(0)
+}
+
+if let oi = args.firstIndex(of: &quot;--once&quot;) {
+    let n = Int(args[safe: oi + 1] ?? &quot;5&quot;) ?? 5
+    let s = LidSensor()
+    s.start()
+    var seen: [Double] = []
+    let deadline = Date().addingTimeInterval(3)
+    while seen.count &lt; n &amp;&amp; Date() &lt; deadline {
+        RunLoop.current.run(until: Date().addingTimeInterval(0.1))
+        if let a = s.lastAngleValue, seen.last != a { seen.append(a) }
+    }
+    s.stop()
+    print(&quot;samples: &quot; + seen.map { String(format: &quot;%.0f&quot;, $0) }.joined(separator: &quot; &quot;))
+    exit(seen.isEmpty ? 2 : 0)
+}
+
+if args.contains(&quot;--selftest&quot;) {
+    setvbuf(stdout, nil, _IONBF, 0)
+    func note(_ s: String) { print(&quot;  · \(s)&quot;); fflush(stdout) }
+    print(&quot;LidCreak \(kVersion)&quot;)
+    let sound = CreakSound()
+    sound.locate()
+    print(&quot;sound source: \(sound.sourceURL?.path ?? &quot;NOT FOUND (install FreeSlapMac)&quot;)&quot;)
+    note(&quot;preparing sound…&quot;)
+    do {
+        if let u = try sound.prepare() {
+            let a = try FileManager.default.attributesOfItem(atPath: u.path)
+            print(&quot;prepared: \(u.path) (\(a[.size] ?? 0) bytes, peak \(String(format: &quot;%.3f&quot;, sound.peakBefore)) × gain \(String(format: &quot;%.2f&quot;, sound.gainApplied)))&quot;)
+        }
+    } catch {
+        print(&quot;prepare failed: \(error)&quot;)
+    }
+    note(&quot;loading players…&quot;)
+    sound.loadPlayers()
+    print(&quot;players: \(sound.isReady ? &quot;ready&quot; : &quot;none&quot;)&quot;)
+    let au = systemAudio()
+    print(&quot;system output: volume=\(au.volume) muted=\(au.muted)&quot;)
+    note(&quot;reading lid sensor…&quot;)
+    let s = LidSensor()
+    s.start()
+    var angle: Double?
+    let deadline = Date().addingTimeInterval(3)
+    while angle == nil &amp;&amp; Date() &lt; deadline {
+        RunLoop.current.run(until: Date().addingTimeInterval(0.1))
+        angle = s.lastAngleValue
+    }
+    s.stop()
+    print(&quot;lid angle: \(angle.map { String(format: &quot;%.0f°&quot;, $0) } ?? &quot;unavailable (lid closed?)&quot;)&quot;)
+    var ok = angle != nil &amp;&amp; sound.isReady
+    if sound.isReady {
+        note(&quot;playing…&quot;)
+        sound.play(volume: 1.0)
+        print(&quot;played test creak&quot;)
+        let until = Date().addingTimeInterval(2.0)
+        while Date() &lt; until { RunLoop.current.run(until: Date().addingTimeInterval(0.05)) }
+    }
+    if au.volume == 0 || au.muted {
+        print(&quot;WARNING: output is muted — nothing will be audible&quot;)
+        ok = false
+    }
+    print(ok ? &quot;SELFTEST PASS&quot; : &quot;SELFTEST FAIL&quot;)
+    exit(ok ? 0 : 2)
+}
+
+if let si = args.firstIndex(of: &quot;--snapshot&quot;) {
+    let out = args[safe: si + 1] ?? &quot;/tmp/lidcreak-window.png&quot;
+    let nsapp = NSApplication.shared
+    nsapp.setActivationPolicy(.prohibited)
+    let wc = MainWindowController()
+    wc.update(angle: 102, speed: 34, creaks: 12, enabled: !args.contains(&quot;--off&quot;),
+              threshold: Threshold.normal.rawValue, soundReady: true,
+              soundPath: &quot;/Applications/FreeSlapMac.app/Contents/Resources/Sounds/creaking.mp3&quot;)
+    wc.window.orderFront(nil)
+    wc.window.contentView?.layoutSubtreeIfNeeded()
+    RunLoop.current.run(until: Date().addingTimeInterval(0.4))
+    guard let view = wc.window.contentView else { exit(3) }
+    view.layoutSubtreeIfNeeded()
+    let bounds = view.bounds
+    guard let rep = view.bitmapImageRepForCachingDisplay(in: bounds) else {
+        print(&quot;snapshot failed: no bitmap rep&quot;); exit(4)
+    }
+    view.cacheDisplay(in: bounds, to: rep)
+    guard let png = rep.representation(using: .png, properties: [:]) else {
+        print(&quot;snapshot failed: no png&quot;); exit(5)
+    }
+    do { try png.write(to: URL(fileURLWithPath: out)) }
+    catch { print(&quot;snapshot write failed: \(error)&quot;); exit(6) }
+    print(&quot;snapshot: switch=\(wc.debugSwitchOn) fit=\(wc.debugFit) windowKey=\(wc.window.isKeyWindow) \(out) pixels=\(rep.pixelsWide)x\(rep.pixelsHigh) &quot;
+          + &quot;content=\(Int(bounds.width))x\(Int(bounds.height))&quot;)
+    exit(0)
+}
+
+let app = NSApplication.shared
+let delegate = AppDelegate()
+app.delegate = delegate
+app.run()
+
+extension Array {
+    subscript(safe i: Int) -&gt; Element? { indices.contains(i) ? self[i] : nil }
+}
+</code></pre></section><section class="pane" id="p3"><div class="phead"><div><h3>build.sh</h3><p class="note">icon → compile → bundle → sign → 10 tests</p></div><div class="pact"><a class="mini" href="./build.sh" download>⬇ download</a><button class="mini" onclick="copyPane(3,this)">copy</button></div></div><div class="sha">sha256 7f49ae179576c7c4340a3ac269a4362822a0ed6d000f279410a230f1dc90a7b5</div><pre><code>#!/bin/bash
+# Build Lid Creak.app from a single Swift file. No Xcode project, no dependencies.
+set -euo pipefail
+
+cd &quot;$(dirname &quot;$0&quot;)&quot;
+APP=&quot;Lid Creak.app&quot;
+BIN=&quot;$APP/Contents/MacOS/LidCreak&quot;
+
+echo &quot;==&gt; clean&quot;
+rm -rf &quot;$APP&quot; LidCreak.iconset
+mkdir -p &quot;$APP/Contents/MacOS&quot; &quot;$APP/Contents/Resources&quot;
+
+echo &quot;==&gt; icon&quot;
+arch -arm64 swiftc -O -swift-version 5 mkicon.swift -o /tmp/lidcreak-mkicon -framework AppKit
+/tmp/lidcreak-mkicon LidCreak.iconset | sed &#x27;s/^/    /&#x27;
+iconutil -c icns LidCreak.iconset -o &quot;$APP/Contents/Resources/LidCreak.icns&quot;
+ls -lh &quot;$APP/Contents/Resources/LidCreak.icns&quot; | awk &#x27;{print &quot;    icns: &quot;$5}&#x27;
+
+echo &quot;==&gt; compile (Swift $(swiftc --version | awk &#x27;{print $4}&#x27;))&quot;
+arch -arm64 swiftc -O -swift-version 5 \
+  -target arm64-apple-macos13.0 \
+  LidCreak.swift \
+  -o &quot;$BIN&quot; \
+  -framework AppKit -framework AVFoundation -framework IOKit -framework QuartzCore
+
+echo &quot;==&gt; bundle&quot;
+cp Info.plist &quot;$APP/Contents/Info.plist&quot;
+printf &#x27;APPL????&#x27; &gt; &quot;$APP/Contents/PkgInfo&quot;
+
+echo &quot;==&gt; sign (ad-hoc)&quot;
+codesign --force --deep --sign - &quot;$APP&quot; 2&gt;&amp;1 | sed &#x27;s/^/    /&#x27;
+codesign --verify --deep --strict &quot;$APP&quot; &amp;&amp; echo &quot;    signature valid&quot;
+
+echo &quot;==&gt; smoke tests&quot;
+&quot;$BIN&quot; --trigger-test | sed &#x27;s/^/    /&#x27;
+
+echo &quot;==&gt; built: $(pwd)/$APP&quot;
+ls -lh &quot;$BIN&quot; | awk &#x27;{print &quot;    binary: &quot;$5}&#x27;
+</code></pre></section><section class="pane" id="p4"><div class="phead"><div><h3>mkicon.swift</h3><p class="note">draws the icon with CoreGraphics</p></div><div class="pact"><a class="mini" href="./mkicon.swift" download>⬇ download</a><button class="mini" onclick="copyPane(4,this)">copy</button></div></div><div class="sha">sha256 56a2f1abdc903212e644206c16ac2650f9771c59422e362d0b73e9e62a947096</div><pre><code>// mkicon.swift — draws Lid Creak.app&#x27;s icon with CoreGraphics. No assets needed.
+import AppKit
+
+let canvas: CGFloat = 1024
+
+func drawIcon(size: CGFloat) -&gt; NSBitmapImageRep {
+    let rep = NSBitmapImageRep(bitmapDataPlanes: nil,
+                              pixelsWide: Int(size), pixelsHigh: Int(size),
+                              bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true,
+                              isPlanar: false, colorSpaceName: .deviceRGB,
+                              bytesPerRow: 0, bitsPerPixel: 0)!
+    rep.size = NSSize(width: size, height: size)
+    NSGraphicsContext.saveGraphicsState()
+    NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
+    guard let ctx = NSGraphicsContext.current?.cgContext else { return rep }
+
+    let s = size / canvas
+    ctx.scaleBy(x: s, y: s)
+    ctx.setAllowsAntialiasing(true)
+
+    // rounded-square background
+    let bg = CGPath(roundedRect: CGRect(x: 112, y: 112, width: 800, height: 800),
+                    cornerWidth: 190, cornerHeight: 190, transform: nil)
+    ctx.saveGState()
+    ctx.addPath(bg)
+    ctx.clip()
+    let top = CGColor(red: 0.22, green: 0.26, blue: 0.34, alpha: 1)
+    let bottom = CGColor(red: 0.07, green: 0.09, blue: 0.13, alpha: 1)
+    if let g = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(),
+                          colors: [top, bottom] as CFArray, locations: [0, 1]) {
+        ctx.drawLinearGradient(g, start: CGPoint(x: 512, y: 912),
+                               end: CGPoint(x: 512, y: 112), options: [])
+    }
+    ctx.restoreGState()
+
+    // faint lid line so the icon says &quot;lid&quot;, not just &quot;speaker&quot;
+    ctx.saveGState()
+    ctx.setStrokeColor(CGColor(red: 1, green: 1, blue: 1, alpha: 0.16))
+    ctx.setLineWidth(16)
+    ctx.setLineCap(.round)
+    ctx.move(to: CGPoint(x: 262, y: 300))
+    ctx.addLine(to: CGPoint(x: 762, y: 300))
+    ctx.strokePath()
+    ctx.restoreGState()
+
+    // speaker
+    let ink = CGColor(red: 0.95, green: 0.96, blue: 0.99, alpha: 1)
+    ctx.setFillColor(ink)
+    let body = CGPath(roundedRect: CGRect(x: 250, y: 434, width: 92, height: 156),
+                      cornerWidth: 16, cornerHeight: 16, transform: nil)
+    ctx.addPath(body)
+    ctx.fillPath()
+
+    ctx.beginPath()
+    ctx.move(to: CGPoint(x: 342, y: 512))
+    ctx.addLine(to: CGPoint(x: 512, y: 660))
+    ctx.addLine(to: CGPoint(x: 512, y: 364))
+    ctx.closePath()
+    ctx.setLineJoin(.round)
+    ctx.fillPath()
+
+    // sound waves
+    let center = CGPoint(x: 540, y: 512)
+    let waves: [(CGFloat, CGFloat, CGColor)] = [
+        (96, 0.95, CGColor(red: 0.95, green: 0.96, blue: 0.99, alpha: 0.95)),
+        (170, 0.62, CGColor(red: 0.95, green: 0.96, blue: 0.99, alpha: 0.62)),
+        (244, 0.34, CGColor(red: 0.95, green: 0.96, blue: 0.99, alpha: 0.34)),
+    ]
+    ctx.setLineCap(.round)
+    ctx.setLineWidth(34)
+    for (r, _, c) in waves {
+        ctx.setStrokeColor(c)
+        ctx.beginPath()
+        ctx.addArc(center: center, radius: r,
+                   startAngle: -58 * .pi / 180, endAngle: 58 * .pi / 180, clockwise: false)
+        ctx.strokePath()
+    }
+    _ = waves.map { $0.1 }
+
+    NSGraphicsContext.restoreGraphicsState()
+    return rep
+}
+
+let outDir = CommandLine.arguments.count &gt; 1 ? CommandLine.arguments[1] : &quot;LidCreak.iconset&quot;
+try? FileManager.default.createDirectory(atPath: outDir, withIntermediateDirectories: true)
+
+let entries: [(String, CGFloat)] = [
+    (&quot;icon_16x16.png&quot;, 16), (&quot;icon_16x16@2x.png&quot;, 32),
+    (&quot;icon_32x32.png&quot;, 32), (&quot;icon_32x32@2x.png&quot;, 64),
+    (&quot;icon_128x128.png&quot;, 128), (&quot;icon_128x128@2x.png&quot;, 256),
+    (&quot;icon_256x256.png&quot;, 256), (&quot;icon_256x256@2x.png&quot;, 512),
+    (&quot;icon_512x512.png&quot;, 512), (&quot;icon_512x512@2x.png&quot;, 1024),
+]
+var written = 0
+for (name, px) in entries {
+    let rep = drawIcon(size: px)
+    guard let png = rep.representation(using: .png, properties: [:]) else { continue }
+    let path = outDir + &quot;/&quot; + name
+    do {
+        try png.write(to: URL(fileURLWithPath: path))
+        written += 1
+    } catch {
+        print(&quot;failed \(name): \(error)&quot;)
+        exit(1)
+    }
+}
+print(&quot;wrote \(written)/\(entries.count) icon sizes into \(outDir)&quot;)
+</code></pre></section><section class="pane" id="p5"><div class="phead"><div><h3>Info.plist</h3><p class="note">bundle id com.isaac.lidcreak, macOS 13+</p></div><div class="pact"><a class="mini" href="./Info.plist" download>⬇ download</a><button class="mini" onclick="copyPane(5,this)">copy</button></div></div><div class="sha">sha256 3c6f27adeb8ccdd597a60d69f9a4a7a54215e116b6117288393b271f24771b7b</div><pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;!DOCTYPE plist PUBLIC &quot;-//Apple//DTD PLIST 1.0//EN&quot; &quot;http://www.apple.com/DTDs/PropertyList-1.0.dtd&quot;&gt;
+&lt;plist version=&quot;1.0&quot;&gt;
+&lt;dict&gt;
+	&lt;key&gt;CFBundleDevelopmentRegion&lt;/key&gt;
+	&lt;string&gt;en&lt;/string&gt;
+	&lt;key&gt;CFBundleExecutable&lt;/key&gt;
+	&lt;string&gt;LidCreak&lt;/string&gt;
+	&lt;key&gt;CFBundleIdentifier&lt;/key&gt;
+	&lt;string&gt;com.isaac.lidcreak&lt;/string&gt;
+	&lt;key&gt;CFBundleInfoDictionaryVersion&lt;/key&gt;
+	&lt;string&gt;6.0&lt;/string&gt;
+	&lt;key&gt;CFBundleName&lt;/key&gt;
+	&lt;string&gt;Lid Creak&lt;/string&gt;
+	&lt;key&gt;CFBundleDisplayName&lt;/key&gt;
+	&lt;string&gt;Lid Creak&lt;/string&gt;
+	&lt;key&gt;CFBundleIconFile&lt;/key&gt;
+	&lt;string&gt;LidCreak&lt;/string&gt;
+	&lt;key&gt;CFBundlePackageType&lt;/key&gt;
+	&lt;string&gt;APPL&lt;/string&gt;
+	&lt;key&gt;CFBundleShortVersionString&lt;/key&gt;
+	&lt;string&gt;2.2.0&lt;/string&gt;
+	&lt;key&gt;CFBundleVersion&lt;/key&gt;
+	&lt;string&gt;4&lt;/string&gt;
+	&lt;key&gt;LSMinimumSystemVersion&lt;/key&gt;
+	&lt;string&gt;13.0&lt;/string&gt;
+	&lt;key&gt;LSApplicationCategoryType&lt;/key&gt;
+	&lt;string&gt;public.app-category.utilities&lt;/string&gt;
+	&lt;key&gt;NSHighResolutionCapable&lt;/key&gt;
+	&lt;true/&gt;
+	&lt;key&gt;NSHumanReadableCopyright&lt;/key&gt;
+	&lt;string&gt;MIT. Unofficial companion for FreeSlapMac; the creak audio is read from your own installation and is not redistributed.&lt;/string&gt;
+&lt;/dict&gt;
+&lt;/plist&gt;
+</code></pre></section><section class="pane" id="p6"><div class="phead"><div><h3>SHA256SUMS.txt</h3><p class="note">checksums of the shipped files</p></div><div class="pact"><a class="mini" href="./SHA256SUMS.txt" download>⬇ download</a><button class="mini" onclick="copyPane(6,this)">copy</button></div></div><div class="sha">sha256 4c44e5b4245359cba1a4c99fa8e5b9857c1c47f6bfb145aa06f6dd18856c94cb</div><pre><code>b6254e69478ecf697624372ecac9daea49216b0ab22a8cb8e9b70bf331bed44c  Lid Creak.app/Contents/MacOS/LidCreak
+e14c8de53ff951e0240271a5aa523287e7058360de85f4411909c51169f463e9  src/LidCreak.swift
+56a2f1abdc903212e644206c16ac2650f9771c59422e362d0b73e9e62a947096  src/mkicon.swift
+3c6f27adeb8ccdd597a60d69f9a4a7a54215e116b6117288393b271f24771b7b  src/Info.plist
+7f49ae179576c7c4340a3ac269a4362822a0ed6d000f279410a230f1dc90a7b5  src/build.sh
+a629c0691f8bcbd5469af3c32beed916cca816fbbf38eb9eea1e52dc8979381a  README.md
+54cc6924492cba71776d383d6dbaf27ecd0b5f9c5b3e2e887be21cb63e29999b  INSTALL.txt
+5d963dad33771425d4e62016aff764d49296198333f3c104ace6ca710208feb4  LICENSE
+</code></pre></section><section class="pane" id="p7"><div class="phead"><div><h3>LICENSE</h3><p class="note">MIT</p></div><div class="pact"><a class="mini" href="./LICENSE" download>⬇ download</a><button class="mini" onclick="copyPane(7,this)">copy</button></div></div><div class="sha">sha256 5d963dad33771425d4e62016aff764d49296198333f3c104ace6ca710208feb4</div><pre><code>MIT License
+
+Copyright (c) 2026 Isaac Chan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</code></pre></section></div>
+  </div>
+
+  <footer>
+    The app is ad-hoc signed, arm64, macOS 13+. It reads the creak sample from your own
+    <code>/Applications/FreeSlapMac.app</code>; the audio is not included here. MIT licence.
+  </footer>
+</div>
+<script>
+function pick(i){
+  document.querySelectorAll('.pane').forEach(function(p){p.classList.remove('active')});
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active')});
+  document.getElementById('p'+i).classList.add('active');
+  document.querySelector('.tab[data-i="'+i+'"]').classList.add('active');
+}
+function copyPane(i,btn){
+  var t=document.querySelector('#p'+i+' pre code').innerText;
+  navigator.clipboard.writeText(t).then(function(){
+    var o=btn.textContent; btn.textContent='copied'; setTimeout(function(){btn.textContent=o},1200);
+  },function(){btn.textContent='⌘C';});
+}
+</script>
+</body>
+</html>
