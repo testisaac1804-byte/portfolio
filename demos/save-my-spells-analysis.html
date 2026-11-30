@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Save My Spells — 16 subjects, 182 questions, one offline file</title>
+<meta name="description" content="How a Save My Exams-shaped revision site for the Hogwarts curriculum was built as one self-contained HTML file: 16 subjects, 71 topic pages, 182 exam questions with 461 marks of mark schemes, 19 hand-authored SVG figures, a stratified paper generator, a self-draining redo pile and a revise-next ranking.">
+<style>
+  :root{
+    --bg:#0a0c11; --panel:#11141b; --panel2:#161a23; --line:#242a37;
+    --tx:#e8eaf0; --mut:#98a1b3; --dim:#6d7686;
+    --ac:#d8b45a; --ac2:#b8912f; --ok:#34d399; --warn:#ffd166; --bad:#f87171;
+    --ink:#e8d9a8; --blood:#a4342f;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;line-height:1.62}
+  a{color:var(--ac)}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 22px 90px}
+
+  .top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+    font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+    border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:26px}
+  .chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 11px;
+    color:var(--mut);letter-spacing:.1em}
+  .chip.acc{border-color:#4a3f22;background:#1c1810;color:#e8cf8f}
+
+  h1{font-size:clamp(26px,4.4vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+  h1 em{font-style:normal;color:var(--ac)}
+  .deck{font-size:16.5px;color:var(--mut);max-width:78ch;margin:0 0 22px}
+  .deck b{color:var(--tx);font-weight:650}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0 30px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 13px}
+  .stat .k{font:600 10px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .stat .v{font-size:19px;font-weight:750;margin-top:5px;letter-spacing:-.01em}
+  .stat .v small{display:block;margin-top:2px;font-size:11.5px;line-height:1.35;font-weight:500;
+    color:var(--mut);letter-spacing:0;min-height:2.7em}
+
+  .call{border-left:3px solid var(--ac2);background:linear-gradient(90deg,rgba(184,145,47,.14),rgba(184,145,47,0));
+    border-radius:0 12px 12px 0;padding:14px 16px;margin:0 0 34px}
+  .call .lbl{font:700 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ac);margin-bottom:7px}
+  .call p{margin:0;font-size:15.5px;color:#e0dccd}
+  .call p + p{margin-top:8px}
+
+  h2{font-size:12px;font-family:var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);
+    margin:44px 0 16px;padding-bottom:9px;border-bottom:1px solid var(--line);font-weight:700}
+  h3{margin:26px 0 10px;font-size:16.5px;letter-spacing:-.01em}
+  h3:first-of-type{margin-top:0}
+  p{margin:0 0 12px}
+  .mut{color:var(--mut)}
+  strong{color:var(--tx)}
+
+  .step{display:grid;grid-template-columns:46px 1fr;gap:14px;position:relative;padding-bottom:22px}
+  .step:not(:last-child):after{content:"";position:absolute;left:22px;top:34px;bottom:2px;width:1px;background:var(--line)}
+  .num{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);
+    display:grid;place-items:center;font:700 12px/1 var(--mono);color:var(--ac)}
+  .step p{margin:0;font-size:14.6px;color:var(--mut)}
+  .step p b{color:var(--tx)}
+
+  table{width:100%;border-collapse:collapse;font-size:13.8px}
+  th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font:700 10px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);background:#0d1016}
+  td:first-child{white-space:nowrap}
+  code,.mono{font-family:var(--mono);font-size:12.6px;color:#cfd6e6;background:#0e1117;
+    border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+  code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%}
+  .tblwrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 8px}
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tablewrap table{min-width:520px}
+  tr:last-child td{border-bottom:0}
+  tfoot td{font-weight:700;background:#0d1016;border-top:1px solid var(--line)}
+
+  .quote{font-family:var(--mono);font-size:12.4px;line-height:1.65;color:#c7cede;background:#0e1117;
+    border:1px solid var(--line);border-left:3px solid var(--blood);border-radius:0 10px 10px 0;
+    padding:13px 15px;margin:0 0 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+
+  .mirror{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:20px;align-items:start}
+  .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+  .btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font:650 13px/1 var(--sans);
+    padding:10px 14px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--tx)}
+  .btn:hover{border-color:#3a4256;background:#1b202b}
+  .btn.pri{background:var(--ac2);border-color:var(--ac2);color:#fff}
+  .btn.pri:hover{background:#a37f26}
+  .note{font-size:12.6px;color:var(--dim);margin-top:12px;line-height:1.6}
+  .note b{color:var(--mut)}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .card2{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+  .card2 h4{margin:0 0 6px;font-size:13.5px}
+  .card2 p{margin:0;font-size:13.4px;color:var(--mut)}
+  .card2 ul{margin:6px 0 0;padding-left:17px;font-size:13.4px;color:var(--mut)}
+  .card2 li{margin:3px 0}
+  .card2 li b{color:var(--tx)}
+
+  .flow{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 16px;
+    font-family:var(--mono);font-size:12.4px;line-height:1.9;color:var(--mut);overflow-x:auto}
+  .flow b{color:var(--ink);font-weight:600}
+  .flow .ar{color:var(--ac)}
+  .flow .dim{color:var(--dim)}
+  .flow .ln{display:block}
+  .flow .ln.in{padding-left:24px}
+  .flow .ln.gap{height:10px;line-height:10px}
+  .tblwrap td code{white-space:nowrap}
+
+  .warnbox{border:1px solid #4b3a1f;background:#171208;border-radius:10px;padding:12px 14px;
+    font-size:13.2px;color:#f0e0c0;margin:14px 0 0}
+  .warnbox b{color:#ffd79a}
+  .okbox{border:1px solid #1f4b39;background:#0c1712;border-radius:10px;padding:12px 14px;
+    font-size:13.2px;color:#c9ecd9;margin:14px 0 0}
+  .okbox b{color:#8ff0c0}
+  .warnbox ul,.okbox ul{margin:8px 0 0;padding-left:18px}
+  .warnbox li,.okbox li{margin:5px 0}
+
+  footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;font-size:12.6px;color:var(--dim)}
+  footer b{color:var(--mut)}
+  footer p{margin:0 0 9px}
+
+  @media(max-width:820px){.mirror{grid-template-columns:1fr}}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+  @media(max-width:700px){table{min-width:520px}}
+  .step > *, .mirror > *, .grid2 > *, .tablewrap{min-width:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <span>Isaac Chan · Save My Spells</span>
+  <span class="chip acc">Built Nov 2026</span>
+  <span class="chip">Single file · 396,175 bytes</span>
+</div>
+
+<h1>Save My Spells — <em>16 subjects</em>, 182 questions, one offline file</h1>
+<p class="deck">A revision site for the Hogwarts curriculum shaped like the ones we actually revise from:
+<b>71 topic pages</b>, <b>182 exam questions</b> with <b>461 marks</b> of point-by-point schemes, flashcards,
+and a paper generator that stratifies its draw, times itself, and files everything you missed into a redo
+pile that drains as you fix it.</p>
+
+<div class="stats">
+  <div class="stat"><div class="k">Subjects</div><div class="v">16 <small>9 core + 7 elective</small></div></div>
+  <div class="stat"><div class="k">Topics</div><div class="v">71 <small>47 O.W.L. · 24 N.E.W.T.</small></div></div>
+  <div class="stat"><div class="k">Questions</div><div class="v">182 <small>461 marks, all schemes</small></div></div>
+  <div class="stat"><div class="k">Teaching text</div><div class="v">19,675 <small>notes + mark schemes</small></div></div>
+  <div class="stat"><div class="k">Key terms</div><div class="v">325 <small>3 or more in every topic</small></div></div>
+  <div class="stat"><div class="k">Art</div><div class="v">19 + 16 <small>figures + emblems</small></div></div>
+</div>
+
+<div class="call">
+  <div class="lbl">The constraint, in his words</div>
+  <p>“Single self-contained offline HTML file; images must be inline SVG or data URIs, with no external
+  requests.”</p>
+  <p>“Book-canon accuracy is mandatory; where books are silent, say so rather than inventing details.
+  Film-only material must be labelled.”</p>
+</div>
+
+<p>That pair of rules decides almost every design choice below. No image files means the 19 teaching figures
+and 16 house/subject emblems are drawn from SVG primitives and checked by a script that parses their own
+label boxes. No external requests means the whole thing travels as one file whose sha-256 you can compare
+against the mirror. And “say so” means the app contains sentences that begin <strong>“the books do not
+say”</strong> — a revision site that quietly fills gaps teaches the gaps.</p>
+
+<h2>1 · What it actually contains</h2>
+
+<p>Nine subjects are the core timetable; seven more are the electives that exist in the books but never got
+a textbook. Every row below is counted from the source data, not estimated.</p>
+
+<div class="tblwrap"><div class="tablewrap"><table>
+<thead><tr><th>Subject</th><th>Topics</th><th>Questions</th><th>Marks</th><th>Terms</th><th>Levels</th><th>Figures</th></tr></thead>
+<tbody>
+<tr><td>Charms</td><td>6</td><td>17</td><td>42</td><td>28</td><td>5 O.W.L. · 1 N.E.W.T.</td><td>2</td></tr>
+<tr><td>Transfiguration</td><td>5</td><td>14</td><td>42</td><td>24</td><td>3 O.W.L. · 2 N.E.W.T.</td><td>2</td></tr>
+<tr><td>Potions</td><td>7</td><td>20</td><td>51</td><td>35</td><td>3 O.W.L. · 4 N.E.W.T.</td><td>1</td></tr>
+<tr><td>Defence Against the Dark Arts</td><td>6</td><td>17</td><td>46</td><td>29</td><td>6 O.W.L.</td><td>2</td></tr>
+<tr><td>Herbology</td><td>5</td><td>14</td><td>29</td><td>24</td><td>5 O.W.L.</td><td>1</td></tr>
+<tr><td>History of Magic</td><td>5</td><td>14</td><td>33</td><td>25</td><td>5 O.W.L.</td><td>0</td></tr>
+<tr><td>Astronomy</td><td>4</td><td>11</td><td>27</td><td>19</td><td>4 O.W.L.</td><td>1</td></tr>
+<tr><td>Care of Magical Creatures</td><td>5</td><td>14</td><td>33</td><td>24</td><td>5 O.W.L.</td><td>2</td></tr>
+<tr><td>Advanced Studies</td><td>6</td><td>17</td><td>42</td><td>29</td><td>6 N.E.W.T.</td><td>2</td></tr>
+<tr><td>Divination</td><td>4</td><td>8</td><td>23</td><td>16</td><td>2 O.W.L. · 2 N.E.W.T.</td><td>2</td></tr>
+<tr><td>Arithmancy</td><td>3</td><td>6</td><td>17</td><td>12</td><td>2 O.W.L. · 1 N.E.W.T.</td><td>1</td></tr>
+<tr><td>Ancient Runes</td><td>4</td><td>8</td><td>20</td><td>16</td><td>2 O.W.L. · 2 N.E.W.T.</td><td>2</td></tr>
+<tr><td>Muggle Studies</td><td>3</td><td>6</td><td>16</td><td>12</td><td>2 O.W.L. · 1 N.E.W.T.</td><td>0</td></tr>
+<tr><td>Flying</td><td>3</td><td>6</td><td>16</td><td>12</td><td>3 O.W.L.</td><td>1</td></tr>
+<tr><td>Alchemy</td><td>3</td><td>6</td><td>16</td><td>12</td><td>3 N.E.W.T.</td><td>1</td></tr>
+<tr><td>Other Subjects</td><td>2</td><td>4</td><td>8</td><td>8</td><td>2 N.E.W.T.</td><td>0</td></tr>
+<tr><td><b>Total</b></td><td><b>71</b></td><td><b>182</b></td><td><b>461</b></td><td><b>325</b></td><td><b>47 O.W.L. · 24 N.E.W.T.</b></td><td><b>20</b></td></tr>
+</tbody>
+</table></div></div>
+
+<p class="note"><b>“Other Subjects”</b> is deliberately an umbrella rather than a fake syllabus: Ancient
+Studies, Ghoul Studies, Magical Theory and the wider timetable are named in the books as subjects that exist
+without any lesson ever being shown, and the page says exactly that.</p>
+
+<div class="grid2" style="margin-top:14px">
+  <div class="card2"><h4>What each topic page carries</h4><ul>
+    <li><b>Notes</b> in blocks — prose, bullet lists, real comparison tables</li>
+    <li><b>Key terms</b>, at least three, phrased as the exam would want them</li>
+    <li><b>Exam tip</b> and <b>common traps</b>, both specific to the spell or creature</li>
+    <li><b>Two or more questions</b> with the mark scheme shown after you answer</li>
+  </ul></div>
+  <div class="card2"><h4>What it is not</h4><ul>
+    <li>Not a wiki — no plot summary, no character lists</li>
+    <li>Not themed branding — every note is a teachable fact</li>
+    <li>Not a scan of anything — all prose written for this build</li>
+    <li>Not affiliated with J.K. Rowling, Warner Bros. or Save My Exams</li>
+  </ul></div>
+</div>
+
+<h2>2 · How it got here</h2>
+
+<div class="step"><div class="num">V1</div><div>
+  <h3>Nine subjects, 40 topics, 120 questions</h3>
+  <p>Charms through Advanced Studies, 293 marks, 164 KB. Enough to prove the page shape: notes, terms,
+  schemes, flashcards, progress. <b>Cut at this stage:</b> anything without a mark scheme — a topic that only
+  described magic could not be revised from.</p>
+</div></div>
+
+<div class="step"><div class="num">V2</div><div>
+  <h3>Content expansion to 16 subjects, 71 topics, 461 marks</h3>
+  <p>Divination, Arithmancy, Ancient Runes, Muggle Studies, Flying, Alchemy and the electives umbrella,
+  plus extra topics appended into the original nine by subject id. 325 key terms and roughly 19,700 words.
+  <b>Cut:</b> a proposed “characters” subject, because it would have been a reading list with mark schemes
+  bolted on.</p>
+</div></div>
+
+<div class="step"><div class="num">V3</div><div>
+  <h3>The paper generator</h3>
+  <p>Fifth tab. Tier, length, subject, timed or not; stratified draw; a real deadline rather than a
+  countdown that pauses when you leave; self-marking against the same schemes; last 20 papers filed.
+  <b>Cut:</b> auto-marking free text. There is no honest way to mark “describe the effects of a Dementor”
+  without a human, so the app asks you to be that human and shows the scheme to do it with.</p>
+</div></div>
+
+<div class="step"><div class="num">V4</div><div>
+  <h3>Redo pile and revise next</h3>
+  <p>Half-marks and misses enter a pile with a miss count; marking the same question full later removes it.
+  A ranking turns the pile plus unopened topics into a score out of 100 with a reason line and a
+  five-question drill. <b>Deliberately not added:</b> a seven-day plan. The ranking answers “what now”; a
+  timetable is a different build and would have doubled the state surface.</p>
+</div></div>
+
+<h2>3 · The request path</h2>
+
+<div class="flow">
+<span class="ln">hash change <span class="ar">→</span> <b>route()</b> <span class="dim">// split on “/”, decide the view</span></span>
+<span class="ln in"><span class="ar">→</span> viewTopic / viewQuestions / viewCards / viewProgress / viewPaper</span>
+<span class="ln in"><span class="ar">→</span> slice <b>DATA</b> and <b>QS</b> <span class="dim">// 16 subjects, 182 questions</span></span>
+<span class="ln in"><span class="ar">→</span> esc() <span class="dim">// every interpolated string</span> <span class="ar">→</span> innerHTML into <b>#main</b></span>
+<span class="ln gap">&nbsp;</span>
+<span class="ln">mark / answer <span class="ar">→</span> <b>state</b>.marks | .redo | .cards | .papers <span class="ar">→</span> save() <span class="ar">→</span> localStorage “sms.v1”</span>
+</div>
+
+<p>Routes are hash-based so the file opens from the Desktop with no server:
+<span class="mono">#/</span>, <span class="mono">#/t/&lt;subject&gt;/&lt;topic&gt;</span>,
+<span class="mono">#/q</span>, <span class="mono">#/cards</span>,
+<span class="mono">#/progress</span>, <span class="mono">#/paper</span>. An unknown hash falls back to home
+rather than a blank main — there is an assertion for that, because a broken deep link is the first thing a
+marker clicks.</p>
+
+<h2>4 · Contracts</h2>
+
+<h3>State — everything the app remembers</h3>
+<div class="tblwrap"><div class="tablewrap"><table>
+<thead><tr><th>Key</th><th>Shape</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td><code>revised</code></td><td>topic key → timestamp</td><td>10 house points per topic; also the “opened” input to the revise-next ranking</td></tr>
+<tr><td><code>marks</code></td><td>question id → <code>full</code> / <code>part</code> / <code>none</code></td><td>Drives accuracy, grade and points; a question answered here can also be in the pile</td></tr>
+<tr><td><code>cards</code></td><td><code>front|key</code> → known flag</td><td>Card identity is the text plus its term, so re-wording a card does not inherit a stale tick</td></tr>
+<tr><td><code>redo</code></td><td>question id → <code>{ts, n, s}</code></td><td><code>n</code> is the miss count that ranks the next redo paper; <code>s</code> is the last self-mark</td></tr>
+<tr><td><code>papers</code></td><td>array, capped at 20</td><td>Result history and the points already awarded; capped so a term of papers cannot fill the store</td></tr>
+<tr><td><code>paper</code></td><td>live paper object</td><td>Questions, answers, self-marks, phase; survives refresh so a timed paper cannot be restarted by reloading</td></tr>
+</tbody>
+</table></div></div>
+
+<h3>Marking, in the only three states that exist</h3>
+<div class="tblwrap"><div class="tablewrap"><table>
+<thead><tr><th>Self-mark</th><th>Marks awarded</th><th>Effect elsewhere</th></tr></thead>
+<tbody>
+<tr><td><code>full</code></td><td>all of the question's marks</td><td>+5 points; removes the question from the redo pile if it was there</td></tr>
+<tr><td><code>part</code></td><td>half, rounded only at display</td><td>+2 points; enters or re-enters the pile with its miss count bumped</td></tr>
+<tr><td><code>none</code></td><td>zero</td><td>Enters the pile; counts as a full miss when ranking</td></tr>
+</tbody>
+</table></div></div>
+
+<h3>Grades — invented, and labelled as invented</h3>
+<div class="tblwrap"><div class="tablewrap"><table>
+<thead><tr><th>Percentage</th><th>Grade</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>90–100</td><td>O · Outstanding</td><td rowspan="6">These boundaries are the app's own. They are not from the books, and the Progress page says so above the table — a Hogwarts grade boundary does not exist, so the honest move is to publish ours rather than imply a source.</td></tr>
+<tr><td>78–89</td><td>E · Exceeds Expectations</td></tr>
+<tr><td>64–77</td><td>A · Acceptable</td></tr>
+<tr><td>50–63</td><td>P · Poor</td></tr>
+<tr><td>35–49</td><td>D · Dreadful</td></tr>
+<tr><td>0–34</td><td>T · Troll</td></tr>
+</tbody>
+</table></div></div>
+
+<h2>5 · The parts that were actually hard</h2>
+
+<div class="grid2">
+  <div class="card2"><h4>The build refuses to finish</h4><p>Fifteen content modules are imported by
+  <code>build.py</code> and validated before a byte is written: 3+ terms, 2+ questions per topic, non-empty
+  schemes, marks ≥ 1, level in {O.W.L., N.E.W.T.}, an emblem for every subject, every <code>fig</code> key
+  registered, no duplicate topic ids. A warning would have shipped the gap; a non-zero exit does not.</p></div>
+
+  <div class="card2"><h4>Figures that police themselves</h4><p><code>artcheck.py</code> parses each SVG's
+  label boxes and reports overlaps: <b>figures=19 labels=210 issues=0</b>. It caught a caption crossing a
+  second caption on the Horcrux plate, which is the kind of defect a screenshot pass reads past because it
+  looks like two lines of text.</p></div>
+
+  <div class="card2"><h4>The Thestral, drawn three times</h4><p>As a moon-backed silhouette it read as a bat
+  with a fin. It became a three-panel field plate — <b>what to look for</b> — because the creature's whole
+  teaching point is that you cannot see it unless you have seen death, and a field-guide layout says that
+  better than a portrait of something invisible.</p></div>
+
+  <div class="card2"><h4>A draw that cannot cluster</h4><p><code>pickPaper()</code> groups the pool by
+  subject, shuffles each group and the group order, then takes one from each in turn until the paper is
+  full. Thirty questions cannot come from two subjects, and no question appears twice in one paper.</p></div>
+
+  <div class="card2"><h4>A clock that cannot be paused by leaving</h4><p>Store the time remaining and a
+  paper waits while you are in another tab. Storing an absolute deadline makes the rule structural — remaining
+  is always deadline minus now — and the limit comes from the paper itself: <code>marks × 1.5</code> minutes,
+  rounded to five, minimum ten.</p></div>
+
+  <div class="card2"><h4>A pile that empties itself</h4><p>Half-marks and misses add an entry keyed by
+  question id with a miss count. Marking that question full in a later paper deletes the entry, so the pile
+  is not a to-do list you maintain — it is a consequence of the marking you were doing anyway.</p></div>
+</div>
+
+<h3 style="margin-top:20px">Revise next — the whole formula</h3>
+<p class="quote">score = min(40, pile marks × 4)
+      + (unopened topics ÷ all topics) × 35
+      + (nothing marked ? 12 : (1 − accuracy) × 25)
+
+pile marks = Σ question marks × (1.0 miss | 0.5 half) × (1 + 0.25 × (miss count − 1))</p>
+<p>The three terms are capped at 40, 35 and 25 so no single signal can own the ranking: a subject with a
+brutal pile but every page read still cannot outrank one you have never opened. Ties break on timetable
+order, not alphabetically, and the row prints the reasons that produced the score so the number is never a
+black box.</p>
+
+<h2>6 · Honest limitations</h2>
+
+<div class="warnbox">
+  <b>Read this before quoting any number off the app.</b>
+  <ul>
+    <li><b>Marking is self-marking.</b> There is no text analysis. You compare your answer to the scheme and
+      press full, half or missed. The app is a marking aid, not an examiner.</li>
+    <li><b>Grade boundaries and house points are invented.</b> O/E/A/P/D/T thresholds and the 10/5/2 points
+      scale are ours. The Progress page says so, and points are not comparable between a 10-question drill
+      and a 30-question paper.</li>
+    <li><b>Progress is local only.</b> <code>localStorage</code> under <code>sms.v1</code> — clearing site
+      data wipes it, and nothing syncs between devices or survives a private window.</li>
+    <li><b>History is capped at 20 papers.</b> The 21st evicts the oldest from the list, though its points
+      stay in the total.</li>
+    <li><b>Canon gaps are stated, not filled.</b> Where the books are silent the note says so. Film-only
+      material is labelled. There are no invented spells, no invented exam boards, and no claim that
+      Hogwarts sets papers in this format — the format is borrowed from the revision sites we actually use.</li>
+    <li><b>Flashcards are self-reported.</b> Known/missed is a tick, not a spaced-repetition schedule; there
+      is no interval model behind it.</li>
+    <li><b>The figures are diagrams.</b> They are drawn to teach a fact — moon phase fractions, Gamp's five
+      exceptions, the Horcrux count — not to look like the films.</li>
+    <li><b>Not affiliated</b> with J.K. Rowling, Warner Bros., Bloomsbury or Save My Exams. No text or image
+      is copied from any of them.</li>
+  </ul>
+</div>
+
+<h2>7 · What went wrong, and what catches it now</h2>
+
+<div class="tblwrap"><div class="tablewrap"><table>
+<thead><tr><th>Symptom</th><th>Cause</th><th>Handling</th></tr></thead>
+<tbody>
+<tr><td>Page scrolls sideways at 320 px</td><td>A wide figure SVG forced the main column wider than the viewport</td><td><code>.figscroll{overflow:hidden}</code> plus <code>main{min-width:0}</code>; asserted at 320 and 390 px, not by eye</td></tr>
+<tr><td>Print bleeds off the page</td><td>Sheet margins and 12pt body inherited from screen</td><td><code>@page{margin:15mm 14mm}</code>, body 10.5pt, nav/actions/mark buttons hidden in print only</td></tr>
+<tr><td>Full paper scored 28 of 30 in the harness</td><td>The test clicked one mark button and read a different number</td><td>Marking is asserted end to end — mark, save, reload, compare the total — in the 42-check paper suite</td></tr>
+<tr><td>Redo-drain test failed while the app was correct</td><td>A five-question drill draws at random, so the pile questions were not guaranteed to be in it</td><td>The test seeds the pile with every question in the subject, so any drill must overlap it</td></tr>
+<tr><td>Starting a paper from Progress left you on Progress</td><td>The new paper was created but the route never changed</td><td><code>launchPaper()</code> is now the single entry point and sets the hash itself</td></tr>
+<tr><td>“Nothing answered yet” shown next to a full pile</td><td>Two reason lines written independently</td><td>The reason list is built once from the same data that scored the row</td></tr>
+<tr><td>Caption overlapping a second caption</td><td>Hand-placed SVG labels</td><td><code>artcheck.py</code> parses label bounds and fails the build pass at any overlap</td></tr>
+<tr><td>Reported size did not match the file</td><td>Character count vs UTF-8 byte count</td><td>Every published size is <code>ls -l</code> bytes; the sha-256 covers the same bytes</td></tr>
+</tbody>
+</table></div></div>
+
+<h2>8 · Evidence</h2>
+
+<div class="tblwrap"><div class="tablewrap"><table>
+<thead><tr><th>Check</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Artifact sha-256</td><td><code>60fe044150ed62875155ad4d1e53c4c6b6295043508140eefc53de60b821f098</code></td></tr>
+<tr><td>Artifact size</td><td>396,175 bytes, one file</td></tr>
+<tr><td>Content count (build output)</td><td>subjects=16 topics=71 questions=182 marks=461 figures=20 placements emblems=16</td></tr>
+<tr><td>Site assertions (<code>verify.py</code>)</td><td>51 passing — routes, search, deep links, marking, flashcards, drawer, 320/390 px overflow, print</td></tr>
+<tr><td>Paper assertions (<code>verify_paper.py</code>)</td><td>42 passing — setup, tier filter, stratified draw, answer persistence, clock expiry, abandon, history, points, pile loop, print, console</td></tr>
+<tr><td>Revise assertions (<code>verify_revise.py</code>)</td><td>20 passing — ranking, reason lines, revised toggle, drill drains the pile, mobile stacking</td></tr>
+<tr><td>Art checker</td><td>figures=19 labels=210 issues=0</td></tr>
+<tr><td>External requests</td><td>1 string, and it is the SVG namespace <code>http://www.w3.org/2000/svg</code>. No fetch, no fonts, no CDN. The live copy is served through Cloudflare, whose Web Analytics beacon is injected by the host — that is why the proof is a <code>curl</code> byte comparison rather than a network panel.</td></tr>
+<tr><td>Mirror</td><td><code>demos/save-my-spells-mirror/index.html</code>, byte-identical to the artifact (same sha-256)</td></tr>
+</tbody>
+</table></div></div>
+
+<div class="okbox"><b>Served copy.</b> The two demo directories are in <code>SKIP_PREFIX</code> in the site's
+theme injector, so the deployed file is byte-identical to the source: no skin block, no beacon-stripping
+needed for the body, and no floating theme button over the paper clock. The only delta is Cloudflare's own
+analytics tag, which is reported with a stripped comparison rather than called a mismatch.</div>
+
+<h2>9 · What is next</h2>
+<p>The gap is time. The ranking says <em>what</em> to revise; it does not say <em>when</em>. A seven-day plan
+that drops the top three subjects into real slots with one paper on day seven is the obvious next build —
+and the state for it (pile, accuracy, opened topics) already exists, so it is a scheduler rather than a new
+data problem.</p>
+<p>Not planned: essay-length marking, cross-device sync, and a “characters” subject. The first needs a
+model I would not trust to be fair, the second needs an account, and the third is a reading list.</p>
+
+<div class="btnrow">
+  <a class="btn pri" href="./save-my-spells/">Open the app</a>
+  <a class="btn" href="./save-my-spells-mirror/">Full mirror</a>
+  <a class="btn" href="../prompts/save-my-spells-prompt.md">Build spec</a>
+</div>
+
+<footer>
+  <p><b>Method.</b> Content lives in fifteen Python modules validated by <code>build.py</code>, which refuses
+  to emit a file if a topic is thin, a scheme is empty or a figure key is unregistered. Figures and emblems
+  are SVG primitives assembled in <code>art.py</code> / <code>fig_a.py</code> / <code>fig_b.py</code>, with
+  <code>artcheck.py</code> parsing their label boxes for overlap. Behaviour is verified with Playwright at
+  desktop, 390 px and 320 px, plus print-to-PDF — 113 assertions across the three suites. Every number on
+  this page was recomputed from the source data or <code>ls -l</code> for this write-up, not carried over
+  from an earlier draft.</p>
+  <p><b>Honesty notes.</b> The grade boundaries, house points scale and the exam format itself are the
+  app's inventions, labelled as such in the app. Canon statements were checked against the seven books;
+  where the books are silent the app says so, and film-only material is labelled. This is a fan-made
+  revision aid, not an official Hogwarts or Save My Exams product.</p>
+</footer>
+
+</div>
+</body>
+</html>
